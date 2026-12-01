@@ -1,1 +1,1 @@
-window.VERSION_CRITERIA='mx4nmp4s';
+window.VERSION_CRITERIA='mx4rctku';

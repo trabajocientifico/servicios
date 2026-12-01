@@ -11,7 +11,7 @@ En Studio, **Contenido → Archivos** (*Files & Uploads*), sube todo lo que hay 
 
 | Archivo | Uso | Tamaño |
 | --- | --- | --- |
-| `visor-f2.html` | Recursos interactivos y películas. Cada unidad abre uno con `?recurso=rXX`. | 18,9 MB |
+| `visor-f2.html` | Recursos interactivos y películas. Cada unidad abre uno con `?recurso=rXX`. | 19,3 MB |
 | `bienvenida-f2.html` | Animación de bienvenida (unidad B1.2). | 4,7 MB |
 | `F2_Documento_base.pdf` | Documento base del nodo (PDF). | 1,4 MB |
 | `F2_Tema1_lectura_conceptual.pdf` | Lectura conceptual del Tema 1 (PDF). | 0,9 MB |
@@ -19,7 +19,7 @@ En Studio, **Contenido → Archivos** (*Files & Uploads*), sube todo lo que hay 
 | `F2_Tema3_lectura_conceptual.pdf` | Lectura conceptual del Tema 3 (PDF). | 1,0 MB |
 | `F2_Tema4_lectura_conceptual.pdf` | Lectura conceptual del Tema 4 (PDF). | 0,9 MB |
 
-Si Studio rechaza algún archivo por tamaño (`visor-f2.html` pesa 18,9 MB), el administrador debe ampliar el tamaño máximo de archivo del curso.
+Si Studio rechaza algún archivo por tamaño (`visor-f2.html` pesa 19,3 MB), el administrador debe ampliar el tamaño máximo de archivo del curso.
 
 ## 2. Crear la estructura y pegar las unidades
 
