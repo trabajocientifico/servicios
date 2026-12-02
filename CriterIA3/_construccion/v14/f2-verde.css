@@ -1,0 +1,9 @@
+/* Categoría Fundamentación (sistema CriterIA V1.4): degradado #94B43B → #C0D881.
+   El blanco no alcanza contraste sobre el verde (2,4:1); todo texto sobre la categoría va en Negro 900 (7,0:1). */
+.badge.category,.chain button[aria-selected=true]{color:var(--ink)}
+#app.cover-tone{--logo:var(--logo-oscuro)}
+.cover h1,.cover-tone .credit,.cover-tone .progress{color:var(--ink)}
+.cover-tone .molecule .dot{border-color:var(--ink)}
+.cover-tone .molecule .dot.visited,.cover-tone .molecule .bond{background:var(--ink)}
+.hc #app.cover-tone{background:var(--cream);--logo:var(--logo-oscuro)}
+.hc .badge.category{background:var(--paper);border:2px solid var(--ink)}

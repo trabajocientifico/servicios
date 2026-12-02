@@ -1,0 +1,116 @@
+/* Capa V1.4 del sistema de diseño CriterIA (12-11-2026) para F2.
+   Medidas: valor del lienzo 1920 a ese ancho, nunca por debajo del Kit UNAL (lienzo ÷ 1,5). */
+
+/* Foco: 6 px blanco + 6 px Negro 900 en el lienzo (§3.5). */
+:focus-visible{outline:clamp(4px,.3125vw,6px) solid #FFFFFF;box-shadow:0 0 0 clamp(8px,.625vw,12px) var(--ink)!important;outline-offset:0}
+main:focus-visible{outline:none!important;box-shadow:none!important}
+
+/* Íconos de interfaz: Material Symbols Rounded, FILL 0 · peso 500 · grado 0 (§4.1). */
+.ms-icon{fill:currentColor;stroke:none!important;overflow:visible}
+.ms-icon text{font-family:'Material Symbols Rounded';font-size:24px;font-weight:500;fill:currentColor;stroke:none;font-variation-settings:'FILL' 0,'wght' 500,'GRAD' 0,'opsz' 24;font-feature-settings:'liga'}
+.ms-icon text.ms-fill{font-variation-settings:'FILL' 1,'wght' 500,'GRAD' 0,'opsz' 24}
+
+/* Botones circulares y escala del lienzo (§5.2). */
+#app .circle[hidden],.cinema-bar .circle[hidden],main [hidden]{display:none!important}
+@media(min-width:1281px){
+ #app>header .circle,#app>footer .circle,.cinema-bar .circle{width:clamp(72px,5.625vw,108px);height:clamp(72px,5.625vw,108px);border-width:3px}
+ #app>header .circle .icon,#app>footer .circle .icon,.cinema-bar .circle .icon{width:clamp(32px,2.5vw,48px);height:clamp(32px,2.5vw,48px)}
+}
+.circle:not(.access):not(:disabled):not([aria-disabled=true]):hover{background:var(--cream);color:var(--ink);border-color:var(--base)}
+.circle:active{transform:scale(.96)}
+.circle[aria-pressed=true]{background:var(--base);color:var(--paper)}
+
+/* Botón bloqueado (§6.2): conserva el aspecto deshabilitado y el foco. */
+.pill[aria-disabled=true]{color:var(--ink);background:var(--disabled);border-color:var(--disabled);box-shadow:none;cursor:default}
+.circle[aria-disabled=true]{background:var(--cream);border-color:var(--disabled);color:var(--disabled);box-shadow:none;cursor:default}
+button[aria-disabled=true][aria-label^="Paso "]{opacity:.45;border-style:dashed}
+
+/* Las migas de ubicación no son botones de atrás: sin flecha de retroceso (§6.1). */
+.catalog-breadcrumb .link-button>.icon,.resource-location .link-button>.icon{display:none}
+
+/* Preguntas evaluadas (§5.5, §6.3): Seleccionada en Azul 700; incorrecta en amarillo; nunca rojo. */
+.option:hover:not(:disabled):not([aria-checked=true]){background:var(--lilac)}
+.option[aria-checked=true]:not(:disabled){background:var(--lilac);border:3px solid var(--base);color:var(--ink)}
+.option[aria-checked=true]:not(:disabled) .mark{background:var(--base);border-color:var(--base);color:#FFFFFF}
+main:has(.feedback:not(.ok)) .option[aria-checked=true]:not(:disabled){background:var(--warn);border-color:var(--warn-ink);color:var(--warn-ink)}
+main:has(.feedback:not(.ok)) .option[aria-checked=true]:not(:disabled) .mark{background:var(--warn-ink);border-color:var(--warn-ink)}
+main:has(.feedback:not(.ok)) .option[aria-checked=true]:not(:disabled) .mark .icon{display:none}
+main:has(.feedback:not(.ok)) .option[aria-checked=true]:not(:disabled) .mark:after{content:'refresh';font-family:'Material Symbols Rounded';font-size:24px;line-height:1;font-variation-settings:'FILL' 0,'wght' 500,'GRAD' 0,'opsz' 24;color:#FFFFFF}
+.hc main:has(.feedback:not(.ok)) .option[aria-checked=true]:not(:disabled),.hc .option[aria-checked=true]:not(:disabled){background:var(--paper);border-color:var(--ink);color:var(--ink)}
+
+/* Portada (§7.1): título Display 2 (peso 300) y etiqueta vertical «Proyecto 714-10-140». */
+.cover h1{font-weight:300;font-size:clamp(56px,5.625vw,108px);line-height:1.2}
+.cover h1.v14-largo{font-size:clamp(48px,4.375vw,84px)}
+.v14-proyecto{position:absolute;left:clamp(12px,1.9vw,36px);z-index:1;margin:0;writing-mode:vertical-rl;transform:rotate(180deg);font-weight:700;font-size:clamp(16px,1.25vw,24px);line-height:1;letter-spacing:.02em;color:var(--ink);white-space:nowrap;pointer-events:none}
+.v14-proyecto[hidden]{display:none}
+.hc .v14-proyecto{color:var(--ink)}
+/* En una sola columna la etiqueta tocaría el título: se muestra desde 851 px. */
+@media(max-width:850px){.v14-proyecto{display:none}}
+/* Barra superior con cinco botones en el celular: logo al mínimo digital (120 × 36) y separaciones de 4 px. */
+@media(max-width:480px){#app>header{gap:6px}#app>header .logo{width:120px;min-width:120px;height:36px;flex-shrink:0;background-size:contain}#app>header .header-actions{gap:4px}}
+/* Por debajo de 400 px los botones pasan a su propia fila, alineados a la derecha, sin bajar de 44 px. */
+@media(max-width:400px){#app>header{flex-wrap:wrap;row-gap:12px}#app>header .header-actions{width:100%;justify-content:flex-end}}
+
+/* Pausa de animaciones, fuera del Panel de Accesibilidad (WCAG 2.2.2). */
+#v14-pause{margin-right:clamp(8px,1vw,24px)}
+
+/* Tooltip (§5.19). */
+.v14-tt{position:fixed;left:0;top:0;z-index:2147483000;width:max-content;max-width:clamp(280px,21.875vw,420px);padding:clamp(8px,.625vw,12px) clamp(14px,1.09vw,21px);border-radius:clamp(12px,.9375vw,18px);background:var(--ink);color:var(--paper);font:500 clamp(16px,1.25vw,24px)/1.4 'Ancizar Sans',sans-serif;box-shadow:0 125px 35px rgba(0,34,45,0),0 80px 32px rgba(0,34,45,.01),0 45px 27px rgba(0,34,45,.05),0 20px 20px rgba(0,34,45,.09),0 5px 11px rgba(0,34,45,.1);opacity:0;transform:translateY(var(--tt-shift,6px));transition:opacity 260ms cubic-bezier(.2,.7,.2,1),transform 260ms cubic-bezier(.2,.7,.2,1);pointer-events:auto}
+.v14-tt.visible{opacity:1;transform:none}
+.v14-tt[hidden]{display:none}
+.v14-tt:after{content:'';position:absolute;left:var(--tt-arrow,50%);width:15px;height:15px;background:inherit;transform:translate(-50%,-50%) rotate(45deg)}
+.v14-tt.arriba:after{top:100%}
+.v14-tt.abajo:after{top:0}
+.v14-tt.abajo{--tt-shift:-6px}
+.v14-tt.bloqueado{display:flex;gap:12px;align-items:flex-start;max-width:clamp(300px,23.4vw,450px)}
+.v14-tt.bloqueado .ms{font-family:'Material Symbols Rounded';font-size:clamp(22px,1.5625vw,30px);line-height:1;color:var(--warn);font-variation-settings:'FILL' 0,'wght' 500,'GRAD' 0,'opsz' 24}
+.v14-tt.bloqueado b{color:#FFFFFF;display:block}
+.reduced .v14-tt{transform:none;transition:opacity 260ms linear}
+.hc .v14-tt{background:var(--ink);color:var(--paper);border:2px solid var(--paper)}
+
+/* Panel de Accesibilidad (§7.3): siempre igual. */
+.v14-acc{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:clamp(56px,4vw,72px) clamp(16px,3vw,64px) clamp(16px,3vw,64px);border:0;background:transparent;display:none;place-items:center;overflow:auto;color:var(--ink)}
+.v14-acc[open]{display:grid}
+.v14-acc::backdrop{background:rgba(0,34,45,.6)}
+.v14-acc .panel-acc{position:relative;width:min(clamp(800px,62.5vw,1200px),100%);max-height:none;box-sizing:border-box;padding:clamp(48px,3.75vw,72px) clamp(48px,3.75vw,72px) clamp(64px,5vw,96px);border-radius:clamp(32px,2.5vw,48px);background:var(--paper);box-shadow:0 27px 8px rgba(0,34,45,0),0 18px 8px rgba(0,34,45,.01),0 11px 6px rgba(0,34,45,.05),0 5px 5px rgba(0,34,45,.09),0 2px 3px rgba(0,34,45,.1);overflow:visible;animation:v14-pop 260ms cubic-bezier(.2,.7,.2,1)}
+@keyframes v14-pop{from{opacity:0;transform:scale(.96)}to{opacity:1;transform:none}}
+.reduced .v14-acc .panel-acc{animation:v14-fade 260ms linear}
+@keyframes v14-fade{from{opacity:0}to{opacity:1}}
+.v14-acc .panel-acc:after{content:'';position:absolute;left:0;right:0;bottom:0;height:clamp(56px,4.375vw,84px);opacity:.5;border-radius:0 0 clamp(32px,2.5vw,48px) clamp(32px,2.5vw,48px);pointer-events:none;background:repeating-radial-gradient(circle at 30% 70%,rgba(0,34,45,.16) 0 1px,transparent 1px 4px);-webkit-mask:linear-gradient(to top,#000,transparent);mask:linear-gradient(to top,#000,transparent)}
+.hc .v14-acc .panel-acc:after{display:none}
+.v14-acc .pestana{position:absolute;left:clamp(-18px,-.9375vw,-12px);top:clamp(-48px,-2.5vw,-32px);width:clamp(80px,6.25vw,120px);height:clamp(80px,6.25vw,120px);border-radius:50%;display:grid;place-items:center;background:#0068DA;color:#FFFFFF}
+.v14-acc .pestana .ms{font-family:'Material Symbols Rounded';font-size:clamp(44px,3.4375vw,66px);line-height:1;font-variation-settings:'FILL' 0,'wght' 500,'GRAD' 0,'opsz' 48}
+.v14-acc .panel-wrap{position:relative;overflow:visible}
+.v14-acc .cerrar{position:absolute;top:clamp(24px,1.875vw,36px);right:clamp(24px,1.875vw,36px)}
+.v14-acc h2{margin:clamp(8px,.625vw,12px) clamp(96px,7.5vw,144px) clamp(16px,1.25vw,24px) 0;font:700 clamp(28px,2.1875vw,42px)/1.2 'Ancizar Sans',sans-serif;color:var(--ink)}
+.v14-acc .grupo{margin:0 0 clamp(24px,1.875vw,36px)}
+.v14-acc .grupo:last-child{margin:0}
+.v14-acc .etq{margin:0 0 clamp(10px,.78vw,15px);font:700 clamp(24px,1.875vw,36px)/1.2 'Ancizar Sans',sans-serif}
+.v14-acc .fila{display:flex;flex-wrap:wrap;gap:clamp(16px,1.25vw,24px)}
+.v14-acc .v14-pill{display:inline-flex;align-items:center;gap:12px;min-height:clamp(72px,5.625vw,108px);padding:0 clamp(24px,1.875vw,36px);border:3px solid var(--base);border-radius:999px;background:var(--paper);color:var(--base);font:700 clamp(24px,1.875vw,36px)/1.2 'Ancizar Sans',sans-serif;box-shadow:0 13px 13px #00222D12,0 3px 7px #00222D1A;cursor:pointer}
+.v14-acc .v14-pill .ms{font-family:'Material Symbols Rounded';font-weight:500;font-size:clamp(32px,2.5vw,48px);line-height:1;font-variation-settings:'FILL' 0,'wght' 500,'GRAD' 0,'opsz' 48}
+.v14-acc .v14-pill:hover{background:var(--cream);color:var(--ink);border-width:4px}
+.v14-acc .v14-pill.pri,.v14-acc .v14-pill[aria-pressed=true]{background:var(--base);border-color:var(--base);color:#FFFFFF}
+.v14-acc .v14-pill.pri:hover{background:var(--ink);border-color:var(--ink);color:#FFFFFF}
+.v14-acc .ayuda{margin:0;font:400 clamp(16px,1.25vw,24px)/1.5 'Ancizar Sans',sans-serif;color:var(--secondary)}
+.v14-acc kbd{display:inline-block;padding:3px 12px;border-radius:12px;box-shadow:inset 0 0 0 3px var(--secondary);font:700 clamp(12px,.9375vw,18px)/1 'Ancizar Sans',sans-serif;color:var(--secondary)}
+.hc .v14-acc .panel-acc{border:3px solid var(--ink)}
+.hc .v14-acc .v14-pill[aria-pressed=true],.hc .v14-acc .v14-pill.pri{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+@media(max-width:700px){.v14-acc .pestana{left:-6px;top:-30px;width:64px;height:64px}.v14-acc .pestana .ms{font-size:36px}.v14-acc .panel-acc{padding:56px 20px 40px}}
+
+/* Pantalla de sugerencia de dispositivo (§7.5). */
+.v14-sugerencia{position:fixed;inset:0;z-index:2147482000;display:grid;place-items:center;padding:24px;background:var(--cream);color:var(--ink);text-align:center}
+.v14-sugerencia[hidden]{display:none}
+.v14-sugerencia .caja{display:grid;justify-items:center;gap:24px;max-width:560px}
+.v14-sugerencia .icono{width:96px;height:96px;border-radius:50%;display:grid;place-items:center;background:var(--base);color:#FFFFFF}
+.v14-sugerencia .icono .ms{font-family:'Material Symbols Rounded';font-size:56px;line-height:1;font-variation-settings:'FILL' 0,'wght' 500,'GRAD' 0,'opsz' 48}
+.v14-sugerencia p{margin:0;font:400 20px/1.5 'Ancizar Sans',sans-serif}
+.v14-sugerencia button{display:inline-flex;align-items:center;gap:12px;min-height:64px;padding:0 28px;border:3px solid var(--base);border-radius:999px;background:var(--base);color:#FFFFFF;font:700 22px/1.2 'Ancizar Sans',sans-serif;box-shadow:0 13px 13px #00222D12,0 3px 7px #00222D1A}
+.v14-sugerencia button:hover{background:var(--ink);border-color:var(--ink)}
+.v14-sugerencia .ms-btn{font-family:'Material Symbols Rounded';font-size:32px;line-height:1;font-variation-settings:'FILL' 0,'wght' 500,'GRAD' 0,'opsz' 24}
+
+/* Instrucciones: Pop up crema con «Volver al interactivo» en la lectura completa. */
+.v14-volver{margin-top:24px}
+
+/* Dentro de una unidad de Open edX (ox-embebido) la portada no se muestra: la etiqueta vertical tampoco. */
+html.ox-embebido .v14-proyecto{display:none!important}
