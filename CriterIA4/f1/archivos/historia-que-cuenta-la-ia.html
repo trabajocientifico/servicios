@@ -383,6 +383,17 @@ const F1 = (() => {
 })();
 
 const PEDIDO = 'Explica en 10 líneas la historia de la inteligencia artificial.';
+// Para quien no tiene acceso a una IA o prefiere no usarla. Texto escrito para la actividad, con el relato más difundido.
+const EJEMPLO = `La historia de la inteligencia artificial comienza en 1950, cuando Alan Turing se preguntó si las máquinas podían pensar.
+En 1956, John McCarthy, Marvin Minsky y otros científicos se reunieron en Dartmouth y fundaron el campo.
+En los años sesenta aparecieron programas pioneros como ELIZA, capaz de sostener una conversación sencilla.
+Las promesas de esa época no se cumplieron y en los años setenta llegó el primer invierno de la IA.
+En los ochenta, los sistemas expertos atrajeron de nuevo la inversión, hasta que un segundo invierno la enfrió.
+En 1997, Deep Blue venció al campeón mundial de ajedrez, Garri Kaspárov.
+En 2012, el aprendizaje profundo logró avances enormes gracias a los datos masivos y a una mayor capacidad de cómputo.
+En 2017, investigadores de Google presentaron el Transformer, la base de los modelos de lenguaje actuales.
+En 2022, ChatGPT llevó la IA generativa a millones de personas.
+Hoy la IA sigue avanzando con rapidez hacia sistemas cada vez más inteligentes y capaces.`;
 const BUSCAR = [
   ['Ada Lovelace', /lovelace/], ['Programadoras del ENIAC', /eniac/], ['Turing', /turing/], ['Dartmouth', /dartmouth/], ['ELIZA', /\beliza\b|weizenbaum/],
   ['El perceptrón', /perceptron|rosenblatt/], ['Clementina', /clementina/], ['Cybersyn', /cybersyn|synco/], ['Los inviernos de la IA', /invierno/], ['Sistemas expertos', /sistemas? expertos?/],
@@ -393,7 +404,7 @@ const limpio = s => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
 F1.app({
   etiqueta: 'Tema 2 · Reflexión', titulo: 'La historia que cuenta la IA',
   instruccion: 'Pídale a una IA que cuente su propia historia, traiga la respuesta y mírela de cerca: qué dice y qué calla.',
-  portada: 'Una pregunta a una IA y una lupa sobre su respuesta. Necesita tener a mano cualquier asistente.',
+  portada: 'Una pregunta a una IA y una lupa sobre su respuesta. Si no tiene acceso a un asistente, o prefiere no usarlo, encontrará una respuesta de ejemplo.',
   iniciar: F1.taller({
     nombreResumen: 'Mi análisis',
     entrega: 'Copie su análisis si quiere guardarlo o compartirlo en la plataforma. No se califica. El texto que pegó se revisa aquí mismo y no se envía a ningún lado.',
@@ -401,7 +412,11 @@ F1.app({
     pasos: [
       { titulo: 'Pregúntele a una IA', pista: 'Abra el asistente que prefiera en otra pestaña, hágale esta pregunta y <strong>pegue aquí su respuesta</strong>.',
         listo: e => (e.respuesta || '').trim().length >= 80, falta: 'Pegue la respuesta completa del asistente.',
-        pinta: u => [u.h('div', { class: 'retro ok' }, u.h('strong', {}, 'Cópiele esto:'), PEDIDO), u.campo('respuesta', 'Pegue aquí lo que le respondió', 9)] },
+        pinta: u => {
+          const campo = u.campo('respuesta', 'Pegue aquí lo que le respondió', 8);
+          return [u.h('div', { class: 'retro ok' }, u.h('strong', {}, 'Cópiele esto:'), PEDIDO), campo,
+            u.h('div', {}, u.h('button', { class: 'btn', type: 'button', onclick: () => { campo.value = EJEMPLO; campo.dispatchEvent(new Event('input')); campo.scrollTop = 0; } }, 'No tengo acceso a una IA: usar una respuesta de ejemplo'))];
+        } },
       { titulo: '¿A quién nombra?', pista: 'Buscamos en su texto algunos nombres e hitos de la línea de tiempo. La búsqueda puede fallar: <strong>corrija pulsando</strong> lo que sí aparece.',
         pinta: u => {
           if (u.est.leido !== u.est.respuesta) { const t = limpio(u.est.respuesta || ''); u.est.estan = BUSCAR.filter(([, re]) => re.test(t)).map(x => x[0]); u.est.leido = u.est.respuesta; }
@@ -415,7 +430,7 @@ F1.app({
         listo: e => (e.porque || '').trim().length >= 30, falta: 'Escriba su explicación en una o dos frases.',
         pinta: u => u.campo('porque', 'Creo que omite eso porque…', 7) }
     ],
-    resumen: e => [['Lo que respondió la IA', e.respuesta], ['Nombres e hitos que aparecen', (e.estan || []).join(', ') || 'Ninguno de la lista'], ['Lo que omite', BUSCAR.map(x => x[0]).filter(x => !(e.estan || []).includes(x)).join(', ')], ['Narrativa que presenta', e.narrativa], ['Dónde lo noto', e.donde], ['Por qué creo que ocurre', e.porque]]
+    resumen: e => [[e.respuesta === EJEMPLO ? 'Respuesta de ejemplo (no usé una IA)' : 'Lo que respondió la IA', e.respuesta], ['Nombres e hitos que aparecen', (e.estan || []).join(', ') || 'Ninguno de la lista'], ['Lo que omite', BUSCAR.map(x => x[0]).filter(x => !(e.estan || []).includes(x)).join(', ')], ['Narrativa que presenta', e.narrativa], ['Dónde lo noto', e.donde], ['Por qué creo que ocurre', e.porque]]
   })
 });
 </script></body></html>

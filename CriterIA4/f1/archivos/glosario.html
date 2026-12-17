@@ -403,12 +403,14 @@ const F1 = (() => {
 
 F1.app({
   etiqueta: 'Tema 1 · Encuentro con el saber', titulo: 'Glosario para abrir la caja negra',
-  instruccion: 'Once palabras para hablar de IA con precisión. Abra cualquiera y siga los enlaces entre ellas. Puede volver a este glosario durante todo el nodo.',
+  instruccion: 'Trece palabras para hablar de IA con precisión. Abra cualquiera y siga los enlaces entre ellas. Puede volver a este glosario durante todo el nodo.',
   portada: '¿Realmente entendemos lo mismo cuando decimos «modelo», «algoritmo» o «sesgo»?',
   iniciar(api) {
     const h = F1.h, T = '#00222D', V = '#94B43B', A = '#E8A63A', Z = '#2BA6CB', C = '#FFFCEA';
     const d = s => `<svg viewBox="0 0 160 110" aria-hidden="true" stroke="${T}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"><ellipse cx="80" cy="57" rx="76" ry="51" fill="#DEEFB0" stroke="none"/>${s}</svg>`;
     const G = [
+      ['ia','Inteligencia artificial','Sistema basado en máquinas que, a partir de los datos que recibe, infiere cómo generar resultados (predicciones, contenidos, recomendaciones o decisiones) que pueden influir en entornos físicos o virtuales, con distintos niveles de autonomía y adaptación (OCDE, 2024). Es una definición entre varias posibles.','El filtro de correo no deseado del correo institucional, o una base de datos bibliográfica que sugiere artículos a partir de búsquedas anteriores.',['algoritmo','sistema','modelo','cajanegra'],
+        d(`<circle cx="52" cy="48" r="29" fill="${Z}"/><circle cx="52" cy="48" r="11" fill="${C}"/><path d="M52 9v10M52 77v10M13 48h10M81 48h10M24 20l7 7M73 69l7 7M24 76l7-7M73 27l7-7"/><path d="M92 62h24M108 54l8 8-8 8"/><rect x="120" y="34" width="28" height="56" rx="8" fill="${C}"/><circle cx="134" cy="50" r="6" fill="${V}"/><circle cx="134" cy="74" r="6" fill="${A}"/>`)],
       ['algoritmo','Algoritmo','Secuencia finita de instrucciones para resolver un problema o realizar una tarea. No todo algoritmo es IA.','La fórmula que calcula un promedio en una hoja de cálculo es un algoritmo, pero no infiere nada a partir de datos.',['sistema','aa'],
         d(`<rect x="42" y="16" width="76" height="80" rx="10" fill="${C}"/><circle cx="60" cy="38" r="7" fill="${V}"/><circle cx="60" cy="57" r="7" fill="${V}"/><circle cx="60" cy="76" r="7" fill="${A}"/><path d="M75 38h30M75 57h30M75 76h22"/>`)],
       ['datos','Datos','Registros (textos, imágenes, cifras, sonidos) a partir de los cuales muchos sistemas de IA aprenden patrones. Su origen, calidad y representatividad condicionan los resultados.','El historial de reproducciones con el que una plataforma recomienda videos, o los textos con los que se entrena un traductor.',['aa','sesgo'],
@@ -429,8 +431,10 @@ F1.app({
         d(`<rect x="14" y="14" width="132" height="28" rx="14" fill="${C}"/><path d="M30 28h58M100 28h28"/><rect x="42" y="52" width="100" height="14" rx="7" fill="${V}"/><rect x="42" y="72" width="62" height="14" rx="7" fill="${Z}"/><rect x="42" y="92" width="30" height="14" rx="7" fill="${A}"/>`)],
       ['alucinacion','Alucinación','Contenido falso o fabricado que un sistema generativo presenta con apariencia de certeza.','Una referencia bibliográfica con autor, título y año verosímiles que en realidad no existe. Compruebe siempre en la fuente primaria.',['llm','genia'],
         d(`<path d="M80 26c-18-13-40-13-56-4v70c16-9 38-9 56 4" fill="${C}"/><path d="M80 26c18-13 40-13 56-4v70c-16-9-38-9-56 4z" stroke-dasharray="7 7"/><path d="M80 26v70M38 42h26M38 58h26"/><path d="M98 48c0-13 22-13 22 0 0 9-11 9-11 19M109 80v0" stroke="${A}" stroke-width="6"/>`)],
-      ['sesgo','Sesgo','Tendencia sistemática de un sistema a producir resultados que favorecen o perjudican a ciertos grupos de personas.','Un traductor automático que asigna por defecto el masculino a «ingeniero» y el femenino a «enfermera».',['datos','aa'],
-        d(`<path d="M80 26v66M54 94h52M28 22l104 26"/><circle cx="80" cy="34" r="9" fill="${V}"/><path d="M28 22 10 58h36zM132 48l-18 36h36z" fill="${C}"/><circle cx="28" cy="48" r="7" fill="${Z}"/><g fill="${A}"><circle cx="124" cy="73" r="7"/><circle cx="141" cy="73" r="7"/><circle cx="132" cy="60" r="7"/></g>`)]
+      ['sesgo','Sesgo','Tendencia sistemática de un sistema a producir resultados que favorecen o perjudican a ciertos grupos de personas.','Un traductor automático que asigna por defecto el masculino a «ingeniero» y el femenino a «enfermera».',['datos','aa','cajanegra'],
+        d(`<path d="M80 26v66M54 94h52M28 22l104 26"/><circle cx="80" cy="34" r="9" fill="${V}"/><path d="M28 22 10 58h36zM132 48l-18 36h36z" fill="${C}"/><circle cx="28" cy="48" r="7" fill="${Z}"/><g fill="${A}"><circle cx="124" cy="73" r="7"/><circle cx="141" cy="73" r="7"/><circle cx="132" cy="60" r="7"/></g>`)],
+      ['cajanegra','Caja negra','Metáfora con dos sentidos. En el técnico, alude a lo difícil que es explicar qué ocurre dentro de algunos modelos, como los de aprendizaje profundo. En el de los estudios sociales de la ciencia, señala que dejan de verse las decisiones, los actores y las controversias que dieron forma a una tecnología, que entonces parece inevitable.','Un sistema que clasifica solicitudes estudiantiles en el que se ven los datos que entran y el resultado que sale, pero no qué criterios pesaron ni quiénes lo diseñaron.',['sistema','redes','sesgo','ia'],
+        d(`<path d="M10 58h34M36 50l8 8-8 8M118 58h32M142 50l8 8-8 8"/><rect x="50" y="36" width="64" height="62" rx="12" fill="${T}"/><path d="M48 32 100 8l10 18" fill="${C}"/><circle cx="82" cy="60" r="11" fill="${A}" stroke="${C}"/><path d="M82 70v14" stroke="${C}"/>`)]
     ];
     const vistos = new Set(), cuenta = h('p', { class: 'k' }), indice = h('nav', { class: 'indice', 'aria-label': 'Términos' });
     const libro = h('div', { class: 'libro' });
@@ -446,13 +450,13 @@ F1.app({
       indice.querySelectorAll('button').forEach(b => b.setAttribute('aria-current', 'false'));
       const caja = (id, n, hijos) => h('div', { class: 'nido' }, h('button', { type: 'button', onclick: ev => { ev.stopPropagation(); abrir(id); } }, n), hijos);
       api.poner(libro, h('div', { class: 'hoja ancha' }, h('p', { class: 'k' }, 'Figura 1 · Cómo se contienen'),
-        h('div', { class: 'nido raiz' }, h('b', {}, 'Inteligencia artificial'), caja('aa', 'Aprendizaje automático', caja('redes', 'Aprendizaje profundo', caja('genia', 'IA generativa', caja('llm', 'Modelos de lenguaje de gran escala', null)))))));
+        h('div', { class: 'nido raiz' }, h('button', { type: 'button', onclick: () => abrir('ia') }, 'Inteligencia artificial'), caja('aa', 'Aprendizaje automático', caja('redes', 'Aprendizaje profundo', caja('genia', 'IA generativa', caja('llm', 'Modelos de lenguaje de gran escala', null)))))));
     };
     api.poner(indice, G.map(g => h('button', { type: 'button', 'data-id': g[0], onclick: () => abrir(g[0]) }, g[1])));
     api.poner(api.lado, h('button', { class: 'btn', type: 'button', onclick: figura }, 'Ver cómo se relacionan'), cuenta, indice,
       h('div', {}, h('button', { class: 'btn p', type: 'button', onclick: () => api.fin('Ya tiene un vocabulario común', 'Abrió ' + vistos.size + ' de ' + G.length + ' términos. No hace falta memorizarlos: lo importante es poder distinguirlos cuando aparezcan juntos, sobre todo herramienta, sistema y modelo.') }, 'Terminé')));
     api.poner(api.escena, libro);
-    abrir('algoritmo');
+    abrir('ia');
   }
 });
 </script></body></html>

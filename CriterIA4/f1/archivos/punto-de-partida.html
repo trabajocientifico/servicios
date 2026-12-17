@@ -405,16 +405,25 @@ F1.app({
     const L = (t, u) => [t, u];
     const P = [
       { k: 'Su experiencia', t: '¿Con qué frecuencia usa herramientas de IA en sus actividades académicas o laborales?', o: ['Nunca', 'Menos de una vez al mes', 'Algunas veces al mes', 'Algunas veces a la semana', 'Todos los días', 'No sé si las he usado'] },
+      { k: 'Su experiencia', t: '¿Para qué tareas las usa? Puede marcar varias.', multi: true, o: ['Preparar clases o materiales', 'Escribir o corregir textos', 'Buscar o resumir información', 'Traducir', 'Analizar datos o programar', 'Tareas administrativas', 'Otras', 'No las uso'] },
       ...[['Algoritmo', L('1.3 Vocabulario básico', 'T1.3.R1')], ['Sistema de IA', L('1.2 ¿Qué entendemos por IA?', 'T1.2.R1')], ['Modelo', L('1.3 Vocabulario básico', 'T1.3.R1')], ['Aprendizaje automático', L('3.1 Enfoques de la IA', 'T3.1.R1')], ['IA generativa', L('3.2 Tipos de resultados', 'T3.2.R1')], ['Alucinación', L('5.2 Qué pueden y qué no pueden hacer', 'T5.2.R1')], ['Sesgo', L('2.2 Lo que queda en los márgenes', 'T2.2.R1')]].map(([t, l]) => ({ k: '¿Qué tan familiar le resulta?', t, o: FAM, l, si: v => v < 2 })),
       ...[['Todo algoritmo es inteligencia artificial.', L('1.2 ¿Qué entendemos por IA?', 'T1.2.R1')], ['La historia de la inteligencia artificial empieza con los asistentes conversacionales.', L('2.1 De Turing a la IA generativa', 'T2.1.R1')], ['Todos los sistemas de inteligencia artificial aprenden a partir de datos.', L('3.1 Enfoques de la IA', 'T3.1.R1')], ['Los asistentes conversacionales comprenden lo que escribimos.', L('1.1 Inteligencia: un concepto en disputa', 'T1.1.R1')], ['El riesgo de un sistema de IA depende únicamente de cómo está construido.', L('4.1 La noción de nivel de riesgo', 'T4.1.R1')]].map(([t, l]) => ({ k: '¿Qué piensa de esta afirmación?', t, o: OP, l, si: v => v !== 1 }))
     ];
     const R = []; let i = 0;
+    const elegir = (p, v) => {
+      if (!p.multi) { R[i] = v; i++; return i < P.length ? pintar() : resultado(); }
+      const nada = p.o.length - 1, s = new Set(R[i] || []);
+      if (s.has(v)) s.delete(v); else { if (v === nada) s.clear(); else s.delete(nada); s.add(v); }
+      R[i] = [...s]; pintar();
+      api.escena.querySelectorAll('.resp .op')[v]?.focus();
+    };
     const pintar = () => {
       const p = P[i];
       api.poner(api.lado, h('p', { class: 'k' }, `${i + 1} de ${P.length}`), h('div', { class: 'barra' }, h('i', { style: `width:${i / P.length * 100}%` })),
-        i > 0 && h('div', {}, h('button', { class: 'btn', type: 'button', onclick: () => { i--; pintar(); } }, 'Volver a la anterior')));
+        h('div', { class: 'fila' }, i > 0 && h('button', { class: 'btn', type: 'button', onclick: () => { i--; pintar(); } }, 'Volver a la anterior'),
+          p.multi && h('button', { class: 'btn p', type: 'button', 'aria-disabled': String(!R[i]?.length), onclick: () => { if (R[i]?.length) { i++; pintar(); } } }, 'Continuar')));
       api.poner(api.escena, h('div', { class: 'preg' }, h('p', { class: 'k' }, p.k), h('h2', {}, p.t),
-        h('div', { class: 'resp' + (p.o.length > 3 ? ' seis' : '') }, p.o.map((o, v) => h('button', { type: 'button', class: 'op', 'aria-pressed': String(R[i] === v), onclick: () => { R[i] = v; i++; i < P.length ? pintar() : resultado(); } }, o)))));
+        h('div', { class: 'resp' + (p.o.length > 3 ? ' seis' : '') }, p.o.map((o, v) => h('button', { type: 'button', class: 'op', 'aria-pressed': String(p.multi ? !!R[i]?.includes(v) : R[i] === v), onclick: () => elegir(p, v) }, o)))));
     };
     const resultado = () => {
       const m = new Map();
