@@ -1,5 +1,4 @@
 @font-face{font-family:'Ancizar Sans';src:url(marca/ancizar-400.woff2) format('woff2');font-weight:400;font-display:swap}
-@font-face{font-family:'Ancizar Sans';src:url(marca/ancizar-600.woff2) format('woff2');font-weight:600;font-display:swap}
 @font-face{font-family:'Ancizar Sans';src:url(marca/ancizar-700.woff2) format('woff2');font-weight:700;font-display:swap}
 :root{--verde:#687D2C;--verde-osc:#3E4E1B;--texto:#1F2324;--gris:#5C6062;--borde:#DADDE0;--fondo-lista:#F1F5F8;--cab-panel:#F4F2EE}
 *{box-sizing:border-box}
@@ -10,7 +9,7 @@ button{font:inherit;color:inherit}
 .ox-saltar{position:absolute;left:-999px}.ox-saltar:focus{left:12px;top:12px;z-index:99;background:#fff;padding:8px 12px}
 :focus-visible{outline:3px solid #0068DA;outline-offset:2px}
 
-.ox-sim{background:#FFF6D6;color:#5A4600;font-size:13px;text-align:center;padding:5px 12px;border-bottom:1px solid #EAD9A0}
+.ox-sim{background:#FFFCEA;color:#443200;font-size:13px;text-align:center;padding:5px 12px;border-bottom:1px solid #E4E0CC}
 .ox-sim a{font-weight:700}
 .ox-linea{height:8px;background:#3B3D3F}
 .ox-cabecera{position:relative;height:84px;background:var(--verde);border-bottom-right-radius:44px;display:flex;align-items:center;padding-left:136px}
@@ -25,7 +24,7 @@ button{font:inherit;color:inherit}
 .ox-pestanas{display:flex;gap:4px;padding:10px 0 0;margin:0 auto;max-width:1360px;padding-left:24px;border-bottom:1px solid #E4E6E8}
 .ox-pestanas a{text-decoration:none;color:#2E3233;font-size:15px;padding:10px 14px 9px;border-bottom:3px solid transparent}
 .ox-pestanas a:hover{background:#EEEEEC;border-bottom-color:#8A9A55}
-.ox-pestanas a[aria-current]{color:var(--verde);font-weight:600;border-bottom-color:transparent}
+.ox-pestanas a[aria-current]{color:var(--verde);font-weight:700;border-bottom-color:transparent}
 .ox-pestanas a[aria-current]:hover{border-bottom-color:#8A9A55}
 main{max-width:1360px;margin:0 auto;padding:28px 24px 80px}
 main:focus{outline:none}
@@ -92,7 +91,7 @@ main:focus{outline:none}
 .ox-unidad-cab h1{margin:0;font-size:26px;flex:1;line-height:1.25}
 .ox-flechas{display:flex;gap:28px}
 .ox-flechas button{background:none;border:0;cursor:pointer;padding:4px}
-.ox-flechas button:disabled{opacity:.3;cursor:default}
+.ox-flechas button:disabled,.ox-flechas button[aria-disabled="true"]{opacity:.3;cursor:default}
 .ox-flechas svg{width:24px;height:24px;stroke:#2E3233;fill:none;stroke-width:2}
 .ox-marcar{display:inline-flex;align-items:center;gap:10px;margin:14px 20px 26px;background:none;border:0;cursor:pointer;color:var(--verde);font-weight:700;font-size:15px;padding:0}
 .ox-marcar svg{width:20px;height:22px;stroke:#2E3233;fill:none;stroke-width:2}
@@ -102,8 +101,8 @@ main:focus{outline:none}
 .ox-pie{display:flex;justify-content:center;gap:10px;padding:34px 20px 0}
 .ox-nav{display:inline-flex;align-items:center;justify-content:center;gap:14px;min-width:162px;padding:11px 22px;border:2px solid var(--verde-osc);border-radius:4px;background:#fff;color:var(--verde-osc);font-weight:700;font-size:15px;cursor:pointer}
 .ox-nav span{font-size:22px;line-height:0;font-weight:400}
-.ox-nav:hover:not(:disabled){background:#F4F7EA}
-.ox-nav:disabled{border-color:#D3D6D8;color:#B5B9BB;cursor:default}
+.ox-nav:hover:not(:disabled):not([aria-disabled="true"]){background:#F4F7EA}
+.ox-nav:disabled,.ox-nav[aria-disabled="true"]{border-color:#D3D6D8;color:#B5B9BB;cursor:default}
 .ox-componente.ox-sin-linea{border-top:0;padding-top:0;margin-top:0}
 
 /* Problema (componente de Studio) */
@@ -113,11 +112,11 @@ main:focus{outline:none}
 .ox-pregunta fieldset{border:0;margin:0;padding:0}
 .ox-pregunta label{display:flex;gap:10px;align-items:flex-start;padding:8px 10px;margin:2px 0;border:1px solid transparent;border-radius:4px;cursor:pointer;line-height:1.4}
 .ox-pregunta label:hover{background:#F6F7F8}
-.ox-pregunta label.ok{border-color:#2B7A3D;background:#ECF6EE}
-.ox-pregunta label.mal{border-color:#B3261E;background:#FCEDEC}
+.ox-pregunta label.ok{border-color:#677D29;background:#DEEFB0;color:#2A3805}
+.ox-pregunta label.mal{border-color:#443200;background:#FFE6A3;color:#443200}
 .ox-pregunta input{margin-top:3px}
-.ox-retro{margin-top:10px;padding:10px 14px;border-left:4px solid #2B7A3D;background:#F3F8F4;font-size:14.5px;line-height:1.5}
-.ox-retro.mal{border-color:#B3261E;background:#FBF1F0}
+.ox-retro{margin-top:10px;padding:10px 14px;border-left:4px solid #677D29;background:#F2FDDD;color:#2A3805;font-size:14.5px;line-height:1.5}
+.ox-retro.mal{border-color:#443200;background:#FFE6A3;color:#443200}
 .ox-retro p{margin:.2em 0}
 .ox-envio{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
 .ox-puntaje{font-size:14px;color:var(--gris)}
@@ -130,15 +129,18 @@ main:focus{outline:none}
 .ox-tabla{width:100%;border-collapse:collapse;margin-top:18px;font-size:14px}
 .ox-tabla th,.ox-tabla td{border-bottom:1px solid #E4E6E8;padding:9px 10px;text-align:left;vertical-align:top}
 .ox-tabla th{background:#F6F7F8}
-.ox-tabla a{font-weight:600}
+.ox-tabla a{font-weight:700}
 .ox-vacio{padding:30px;border:1px dashed #C9CDD0;border-radius:8px;color:var(--gris);max-width:720px}
 .ox-archivos{list-style:none;padding:0;margin:0;display:grid;gap:10px;max-width:760px}
 .ox-archivos li{display:flex;align-items:center;gap:14px;padding:14px 18px;border:1px solid var(--borde);border-radius:6px}
 .ox-archivos span{color:var(--gris);font-size:13px;margin-left:auto}
 
-@media (max-width:960px){
+ @media (max-width:960px){
  .ox-inicio{grid-template-columns:1fr}.ox-esquema{grid-column:auto}
  .ox-curso{grid-template-columns:1fr}.ox-panel{position:static;max-height:none}
  .ox-cabecera{padding-left:112px;height:72px}.ox-escudo{width:84px;height:84px}.ox-escudo img{width:72px;height:72px}.ox-programa{font-size:15px}
  .ox-aviso{flex-direction:column;align-items:flex-start;padding-left:18px}
 }
+:is(.ox-curso,.ox-inicio,.ox-pagina) :is(a,button,summary):focus-visible{outline:none;box-shadow:0 0 0 4px #FFFCEA,0 0 0 8px #00222D}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important;scroll-behavior:auto!important}}
+html[data-contraste="alto"] body{background:#FFFCEA;color:#00222D}

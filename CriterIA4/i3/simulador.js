@@ -111,12 +111,12 @@ function unidad(cod) {
     vista.innerHTML = `<div class="ox-curso">${panel(pos)}
     <article class="ox-unidad" aria-labelledby="titulo-unidad">
      <div class="ox-unidad-cab"><h1 id="titulo-unidad">${nombreUnidad(u)}</h1>
-      <div class="ox-flechas"><button type="button" data-ir="${ant?.u.codigo ?? ''}" ${ant ? '' : 'disabled'} aria-label="Unidad anterior">${ICONO.flechaIzq}</button><button type="button" data-ir="${sig?.u.codigo ?? ''}" ${sig ? '' : 'disabled'} aria-label="Unidad siguiente">${ICONO.flechaDer}</button></div></div>
+      <div class="ox-flechas"><button type="button" data-ir="${ant?.u.codigo ?? ''}" ${ant ? '' : 'aria-disabled="true"'} aria-label="Unidad anterior">${ICONO.flechaIzq}</button><button type="button" data-ir="${sig?.u.codigo ?? ''}" ${sig ? '' : 'aria-disabled="true"'} aria-label="Unidad siguiente">${ICONO.flechaDer}</button></div></div>
      <button type="button" class="ox-marcar" aria-pressed="${marcas.has(u.codigo)}">${ICONO.marca}${marcas.has(u.codigo) ? 'Página marcada' : 'Marcar esta página'}</button>
      <div class="ox-componente">${u.html}</div>
      ${u.problema ? `<div class="ox-componente">${problema(u)}</div>` : ''}
      ${u.htmlCierre ? `<div class="ox-componente ox-sin-linea">${u.htmlCierre}</div>` : ''}
-     <div class="ox-pie"><button class="ox-nav" type="button" data-ir="${ant?.u.codigo ?? ''}" ${ant ? '' : 'disabled'}><span aria-hidden="true">‹</span> Anterior</button><button class="ox-nav" type="button" data-ir="${sig?.u.codigo ?? ''}" ${sig ? '' : 'disabled'}>Siguiente <span aria-hidden="true">›</span></button></div>
+     <div class="ox-pie"><button class="ox-nav" type="button" data-ir="${ant?.u.codigo ?? ''}" ${ant ? '' : 'aria-disabled="true"'}><span aria-hidden="true">‹</span> Anterior</button><button class="ox-nav" type="button" data-ir="${sig?.u.codigo ?? ''}" ${sig ? '' : 'aria-disabled="true"'}>Siguiente <span aria-hidden="true">›</span></button></div>
     </article></div>`;
     activarProblema(u);
   };
@@ -213,7 +213,7 @@ function ruta() {
   document.title = (document.querySelector('#vista h1')?.textContent || 'Nodo') + ' · ' + C.etiqueta + ' · Simulación Open edX';
 }
 document.addEventListener('click', e => {
-  const b = e.target.closest('[data-ir]'); if (b && b.dataset.ir) location.hash = '#/u/' + b.dataset.ir;
+  const b = e.target.closest('[data-ir]'); if (b && b.dataset.ir && b.getAttribute('aria-disabled') !== 'true') location.hash = '#/u/' + b.dataset.ir;
 });
 addEventListener('hashchange', () => { ruta(); vista.focus({ preventScroll: true }); });
 ruta();

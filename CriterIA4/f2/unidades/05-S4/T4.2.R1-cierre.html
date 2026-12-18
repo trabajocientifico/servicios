@@ -9,7 +9,7 @@
 .cx-pill{position:relative;z-index:1;margin-left:7%;max-width:64%;padding:20px 46px 20px 40px;border-radius:80px;background:#00222D;color:#FFFCEA;box-shadow:12px 0 0 #94B43B}
 .cx-pill .cx-k{display:block;font-size:.72rem;font-weight:700;letter-spacing:.01em;margin-bottom:6px}
 .cx-pill .cx-t{display:block;font-size:1.32rem;font-weight:700;line-height:1.2}
-.cx-pill .cx-m{display:block;margin-top:6px;font-size:.66rem;color:#C0D881;font-weight:600}
+.cx-pill .cx-m{display:block;margin-top:6px;font-size:.66rem;color:#C0D881;font-weight:700}
 .cx-deco{position:absolute;right:0;top:0;height:100%;width:44%;pointer-events:none}
 .cx-emblema{position:absolute;right:46px;top:50%;transform:translateY(-50%);width:118px;height:118px;border-radius:50%;background:#FFFCEA;padding:10px;z-index:1}
 .cx-emblema svg{width:100%;height:100%;display:block}
@@ -21,7 +21,8 @@
 .cx-unidad p{margin:0 0 .9em}
 .cx-unidad ul,.cx-unidad ol{margin:0 0 1em;padding-left:1.4em}
 .cx-unidad li{margin:.35em 0}
-.cx-unidad a{color:#02475B;font-weight:600}
+.cx-unidad a{color:#02475B;font-weight:700}
+.cx-unidad a:focus-visible,.cx-unidad summary:focus-visible{outline:none;box-shadow:0 0 0 4px #FFFCEA,0 0 0 8px #00222D;border-radius:6px}
 .cx-nota{display:flex;gap:16px;align-items:flex-start;margin:24px 0;padding:24px;border-radius:32px;background:#FFFCEA;border:1px solid #E4E0CC;box-shadow:0 11px 6px rgba(0,34,45,.05),0 5px 5px rgba(0,34,45,.09),0 2px 3px rgba(0,34,45,.1)}
 .cx-nota .cx-i{flex:0 0 40px;height:40px;border-radius:50%;background:#02475B;color:#FFFCEA;display:flex;align-items:center;justify-content:center}
 .cx-nota .cx-i svg,.cx-abrir svg{width:24px;height:24px;fill:currentColor}
@@ -31,7 +32,14 @@
 .cx-terminos{display:grid;gap:14px;margin:12px 0 18px}
 .cx-termino{padding:16px 24px;border-radius:24px;background:#FFFCEA;border:1px solid #E4E0CC;border-left:6px solid var(--cx-acento,#94B43B)}
 .cx-termino p{margin:.3em 0 0}
-.cx-etiqueta{display:inline-block;margin:0 0 10px;padding:3px 12px;border-radius:999px;background:#F8F3DA;color:#02475B;font-size:.8rem;font-weight:700}
+.cx-guia,.cx-orientacion{margin:24px 0;padding:22px 26px;border-radius:32px;border:1px solid #E4E0CC;box-shadow:0 11px 6px rgba(0,34,45,.05),0 5px 5px rgba(0,34,45,.09),0 2px 3px rgba(0,34,45,.1)}
+.cx-guia{border-left:6px solid var(--cx-acento,#94B43B)}
+.cx-orientacion{background:#F8F3DA;border-left:6px solid #02475B}
+.cx-orientacion p{margin:.3em 0 0}
+.cx-unidad .cx-pregunta{margin:14px 0;padding-left:16px;border-left:3px solid #02475B;color:#02475B;font-weight:700}
+.cx-unidad .cx-aclaracion{color:#3D4041}
+.cx-duracion{margin-top:16px;padding-top:12px;border-top:1px solid #E4E0CC}
+.cx-etiqueta{display:inline-block;margin:0 0 10px;padding:3px 12px;border-radius:999px;background:#F8F3DA;color:#02475B;font-size:.75rem;font-weight:700}
 .cx-recurso{margin:24px 0 12px;border-radius:24px;overflow:hidden;border:1px solid #E4E0CC;background:#F8F3DA}
 .cx-marco{display:block;width:100%;height:720px;border:0;background:#F8F3DA}
 .cx-marco.cx-video{height:auto;aspect-ratio:16/9}
@@ -48,7 +56,7 @@
 .cx-unidad summary{cursor:pointer;font-weight:700;color:#02475B}
 .cx-unidad details.cx-subtema{background:#FFFCEA;border:1px solid #E4E0CC;border-left:6px solid var(--cx-acento,#94B43B);padding:14px 24px}
 .cx-subtema summary{font-size:1.05rem;line-height:1.35}
-.cx-subtema summary small{display:block;margin-top:2px;font-size:.8rem;font-weight:600;color:#3D4041}
+.cx-subtema summary small{display:block;margin-top:2px;font-size:.8rem;font-weight:700;color:#3D4041}
 .cx-subtema[open] summary{margin-bottom:12px}
 .cx-subtema .cx-termino{background:#fff}
 .cx-avance{display:flex;align-items:stretch;margin:40px 0 0;background:#00222D;color:#FFFCEA;border-top:5px solid #94B43B}
@@ -63,16 +71,15 @@
 .cx-paso.aqui{color:#FFFCEA}
 .cx-paso.aqui i{width:24px;height:24px;margin-top:0;background:#94B43B;border:3px solid #FFFCEA}
 .cx-oculto{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-.cx-av-der{flex:0 0 38%;display:flex;flex-direction:column;justify-content:center;gap:6px;margin:22px 0;padding:6px 28px;border-left:1px solid #2A4B57}
+.cx-av-der{flex:0 0 38%;display:flex;flex-direction:column;justify-content:center;gap:6px;margin:22px 0;padding:6px 28px;border-left:1px solid rgba(255,252,234,.22)}
 .cx-av-k{font-size:.72rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:#C0D881}
 .cx-av-n{font-size:1.05rem;font-weight:700;line-height:1.3;color:#FFFCEA}
-.cx-av-l{font-size:.82rem;line-height:1.45;color:#B8C7CC;margin-top:4px}
+.cx-av-l{font-size:.82rem;line-height:1.45;color:rgba(255,252,234,.82);margin-top:4px}
 @media (max-width:640px){.cx-pill{max-width:78%;margin-left:5%;padding:16px 26px}.cx-emblema{display:none}.cx-marco{height:560px}
-.cx-avance{flex-direction:column}.cx-av-der{margin:0 24px 20px;padding:14px 0 0;border-left:0;border-top:1px solid #2A4B57}}
+.cx-avance{flex-direction:column}.cx-av-der{margin:0 24px 20px;padding:14px 0 0;border-left:0;border-top:1px solid rgba(255,252,234,.22)}}
 </style>
 
-
 <div class="cx-avance" role="group" aria-label="Avance en la sección">
-<div class="cx-av-izq"><p class="cx-av-t">Sección 4.2 · Unidad 1 de 3</p><ol class="cx-pasos" style="--cx-p:0%"><li class="cx-paso aqui" aria-current="step"><i aria-hidden="true"></i><span>1</span><span class="cx-oculto"> · Encuentro con el saber: ¿Qué huella deja un dato compartido?</span></li><li class="cx-paso"><i aria-hidden="true"></i><span>2</span><span class="cx-oculto"> · Aplicación del saber: Revise un texto antes de pegarlo en el chat</span></li><li class="cx-paso"><i aria-hidden="true"></i><span>3</span><span class="cx-oculto"> · Evaluación del saber: ¿Es seguro compartir esta versión?</span></li></ol></div>
-<div class="cx-av-der"><span class="cx-av-k">Lo que sigue</span><span class="cx-av-n">Aplicación del saber: Revise un texto antes de pegarlo en el chat</span><div class="cx-av-l">Evaluará fragmentos cotidianos para decidir qué información puede ingresarse a una herramienta y qué debe protegerse.</div></div></div>
+<div class="cx-av-izq"><p class="cx-av-t">Sección 4.2 · Unidad 1 de 3</p><ol class="cx-pasos" style="--cx-p:0%"><li class="cx-paso aqui" aria-current="step"><i aria-hidden="true"></i><span>1</span><span class="cx-oculto"> · Encuentro con el saber: ¿Qué huella deja un dato compartido?</span></li><li class="cx-paso"><i aria-hidden="true"></i><span>2</span><span class="cx-oculto"> · Aplicación con el saber: Revise un texto antes de pegarlo en el chat</span></li><li class="cx-paso"><i aria-hidden="true"></i><span>3</span><span class="cx-oculto"> · Evaluación del saber: ¿Es seguro compartir esta versión?</span></li></ol></div>
+<div class="cx-av-der"><span class="cx-av-k">Lo que sigue</span><span class="cx-av-n">Aplicación con el saber: Revise un texto antes de pegarlo en el chat</span><div class="cx-av-l">Evaluará fragmentos cotidianos para decidir qué información puede ingresarse a una herramienta y qué debe protegerse.</div></div></div>
 </div>

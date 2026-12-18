@@ -1,4 +1,4 @@
-<div class="cx-unidad">
+<div class="cx-unidad cx-intro">
 <style>
 @font-face{font-family:'Ancizar Sans';src:url("/static/ancizar-sans.woff") format("woff");font-weight:100 1000;font-style:normal;font-display:swap}
 .cx-unidad{font-family:'Ancizar Sans',system-ui,sans-serif;color:#00222D;font-size:1rem;line-height:1.5}
@@ -9,7 +9,7 @@
 .cx-pill{position:relative;z-index:1;margin-left:7%;max-width:64%;padding:20px 46px 20px 40px;border-radius:80px;background:#00222D;color:#FFFCEA;box-shadow:12px 0 0 #FF5245}
 .cx-pill .cx-k{display:block;font-size:.72rem;font-weight:700;letter-spacing:.01em;margin-bottom:6px}
 .cx-pill .cx-t{display:block;font-size:1.32rem;font-weight:700;line-height:1.2}
-.cx-pill .cx-m{display:block;margin-top:6px;font-size:.66rem;color:#FF796F;font-weight:600}
+.cx-pill .cx-m{display:block;margin-top:6px;font-size:.66rem;color:#FF796F;font-weight:700}
 .cx-deco{position:absolute;right:0;top:0;height:100%;width:44%;pointer-events:none}
 .cx-emblema{position:absolute;right:46px;top:50%;transform:translateY(-50%);width:118px;height:118px;border-radius:50%;background:#FFFCEA;padding:10px;z-index:1}
 .cx-emblema svg{width:100%;height:100%;display:block}
@@ -21,7 +21,8 @@
 .cx-unidad p{margin:0 0 .9em}
 .cx-unidad ul,.cx-unidad ol{margin:0 0 1em;padding-left:1.4em}
 .cx-unidad li{margin:.35em 0}
-.cx-unidad a{color:#02475B;font-weight:600}
+.cx-unidad a{color:#02475B;font-weight:700}
+.cx-unidad a:focus-visible,.cx-unidad summary:focus-visible{outline:none;box-shadow:0 0 0 4px #FFFCEA,0 0 0 8px #00222D;border-radius:6px}
 .cx-nota{display:flex;gap:16px;align-items:flex-start;margin:24px 0;padding:24px;border-radius:32px;background:#FFFCEA;border:1px solid #E4E0CC;box-shadow:0 11px 6px rgba(0,34,45,.05),0 5px 5px rgba(0,34,45,.09),0 2px 3px rgba(0,34,45,.1)}
 .cx-nota .cx-i{flex:0 0 40px;height:40px;border-radius:50%;background:#02475B;color:#FFFCEA;display:flex;align-items:center;justify-content:center}
 .cx-nota .cx-i svg,.cx-abrir svg{width:24px;height:24px;fill:currentColor}
@@ -31,7 +32,14 @@
 .cx-terminos{display:grid;gap:14px;margin:12px 0 18px}
 .cx-termino{padding:16px 24px;border-radius:24px;background:#FFFCEA;border:1px solid #E4E0CC;border-left:6px solid var(--cx-acento,#FF796F)}
 .cx-termino p{margin:.3em 0 0}
-.cx-etiqueta{display:inline-block;margin:0 0 10px;padding:3px 12px;border-radius:999px;background:#F8F3DA;color:#02475B;font-size:.8rem;font-weight:700}
+.cx-guia,.cx-orientacion{margin:24px 0;padding:22px 26px;border-radius:32px;border:1px solid #E4E0CC;box-shadow:0 11px 6px rgba(0,34,45,.05),0 5px 5px rgba(0,34,45,.09),0 2px 3px rgba(0,34,45,.1)}
+.cx-guia{border-left:6px solid var(--cx-acento,#FF796F)}
+.cx-orientacion{background:#F8F3DA;border-left:6px solid #02475B}
+.cx-orientacion p{margin:.3em 0 0}
+.cx-unidad .cx-pregunta{margin:14px 0;padding-left:16px;border-left:3px solid #02475B;color:#02475B;font-weight:700}
+.cx-unidad .cx-aclaracion{color:#3D4041}
+.cx-duracion{margin-top:16px;padding-top:12px;border-top:1px solid #E4E0CC}
+.cx-etiqueta{display:inline-block;margin:0 0 10px;padding:3px 12px;border-radius:999px;background:#F8F3DA;color:#02475B;font-size:.75rem;font-weight:700}
 .cx-recurso{margin:24px 0 12px;border-radius:24px;overflow:hidden;border:1px solid #E4E0CC;background:#F8F3DA}
 .cx-marco{display:block;width:100%;height:720px;border:0;background:#F8F3DA}
 .cx-marco.cx-video{height:auto;aspect-ratio:16/9}
@@ -48,7 +56,7 @@
 .cx-unidad summary{cursor:pointer;font-weight:700;color:#02475B}
 .cx-unidad details.cx-subtema{background:#FFFCEA;border:1px solid #E4E0CC;border-left:6px solid var(--cx-acento,#FF796F);padding:14px 24px}
 .cx-subtema summary{font-size:1.05rem;line-height:1.35}
-.cx-subtema summary small{display:block;margin-top:2px;font-size:.8rem;font-weight:600;color:#3D4041}
+.cx-subtema summary small{display:block;margin-top:2px;font-size:.8rem;font-weight:700;color:#3D4041}
 .cx-subtema[open] summary{margin-bottom:12px}
 .cx-subtema .cx-termino{background:#fff}
 .cx-avance{display:flex;align-items:stretch;margin:40px 0 0;background:#00222D;color:#FFFCEA;border-top:5px solid #FF796F}
@@ -63,22 +71,33 @@
 .cx-paso.aqui{color:#FFFCEA}
 .cx-paso.aqui i{width:24px;height:24px;margin-top:0;background:#FF5245;border:3px solid #FFFCEA}
 .cx-oculto{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-.cx-av-der{flex:0 0 38%;display:flex;flex-direction:column;justify-content:center;gap:6px;margin:22px 0;padding:6px 28px;border-left:1px solid #2A4B57}
+.cx-av-der{flex:0 0 38%;display:flex;flex-direction:column;justify-content:center;gap:6px;margin:22px 0;padding:6px 28px;border-left:1px solid rgba(255,252,234,.22)}
 .cx-av-k{font-size:.72rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:#FF796F}
 .cx-av-n{font-size:1.05rem;font-weight:700;line-height:1.3;color:#FFFCEA}
-.cx-av-l{font-size:.82rem;line-height:1.45;color:#B8C7CC;margin-top:4px}
+.cx-av-l{font-size:.82rem;line-height:1.45;color:rgba(255,252,234,.82);margin-top:4px}
 @media (max-width:640px){.cx-pill{max-width:78%;margin-left:5%;padding:16px 26px}.cx-emblema{display:none}.cx-marco{height:560px}
-.cx-avance{flex-direction:column}.cx-av-der{margin:0 24px 20px;padding:14px 0 0;border-left:0;border-top:1px solid #2A4B57}}
+.cx-avance{flex-direction:column}.cx-av-der{margin:0 24px 20px;padding:14px 0 0;border-left:0;border-top:1px solid rgba(255,252,234,.22)}}
 </style>
-<div class="cx-banner"><span class="cx-ola" aria-hidden="true"></span><svg class="cx-deco" viewBox="0 0 300 150" preserveAspectRatio="xMaxYMid slice" aria-hidden="true">
-<circle cx="250" cy="150" r="88" fill="#02475B"/><circle cx="118" cy="22" r="36" fill="#02475B"/><circle cx="178" cy="14" r="17" fill="none" stroke="#FF5245" stroke-width="2"/>
-<circle cx="94" cy="98" r="10" fill="none" stroke="#FF5245" stroke-width="2"/><circle cx="214" cy="118" r="40" fill="none" stroke="#FF5245" stroke-width="1.5" opacity=".7"/></svg><span class="cx-emblema"><svg viewBox="0 0 220 216" aria-hidden="true" focusable="false"><g stroke-linecap="round" stroke-linejoin="round"><circle cx="110" cy="108" r="86" fill="#FF796F" /><circle cx="110" cy="108" r="98" fill="none" stroke="#02475B" stroke-width="1.5"/><path d="M110 8v9" stroke="#02475B" stroke-width="2" transform="rotate(0 110 108)"/><path d="M110 8v4" stroke="#02475B" stroke-width="2" transform="rotate(22.5 110 108)"/><path d="M110 8v4" stroke="#02475B" stroke-width="2" transform="rotate(45 110 108)"/><path d="M110 8v4" stroke="#02475B" stroke-width="2" transform="rotate(67.5 110 108)"/><path d="M110 8v9" stroke="#02475B" stroke-width="2" transform="rotate(90 110 108)"/><path d="M110 8v4" stroke="#02475B" stroke-width="2" transform="rotate(112.5 110 108)"/><path d="M110 8v4" stroke="#02475B" stroke-width="2" transform="rotate(135 110 108)"/><path d="M110 8v4" stroke="#02475B" stroke-width="2" transform="rotate(157.5 110 108)"/><path d="M110 8v9" stroke="#02475B" stroke-width="2" transform="rotate(180 110 108)"/><path d="M110 8v4" stroke="#02475B" stroke-width="2" transform="rotate(202.5 110 108)"/><path d="M110 8v4" stroke="#02475B" stroke-width="2" transform="rotate(225 110 108)"/><path d="M110 8v4" stroke="#02475B" stroke-width="2" transform="rotate(247.5 110 108)"/><path d="M110 8v9" stroke="#02475B" stroke-width="2" transform="rotate(270 110 108)"/><path d="M110 8v4" stroke="#02475B" stroke-width="2" transform="rotate(292.5 110 108)"/><path d="M110 8v4" stroke="#02475B" stroke-width="2" transform="rotate(315 110 108)"/><path d="M110 8v4" stroke="#02475B" stroke-width="2" transform="rotate(337.5 110 108)"/><g transform="translate(33 79) scale(0.9)" ><rect x="0" y="0" width="144" height="118" rx="12" fill="#FFFCEA" stroke="#02475B" stroke-width="2"/><path d="M16 29.5h112" fill="none" stroke="#A9A9B7" stroke-width="1.4" /><path d="M16 59h112" fill="none" stroke="#A9A9B7" stroke-width="1.4" /><path d="M16 88.5h112" fill="none" stroke="#A9A9B7" stroke-width="1.4" /><path d="M28.8 12v94" fill="none" stroke="#A9A9B7" stroke-width="1.4" /><path d="M57.6 12v94" fill="none" stroke="#A9A9B7" stroke-width="1.4" /><path d="M86.4 12v94" fill="none" stroke="#A9A9B7" stroke-width="1.4" /><path d="M115.2 12v94" fill="none" stroke="#A9A9B7" stroke-width="1.4" /><rect x="20" y="68" width="16" height="30" rx="3" fill="#2BA6CB" /><rect x="47" y="36" width="16" height="62" rx="3" fill="#FF796F" /><rect x="74" y="53" width="16" height="45" rx="3" fill="#2BA6CB" /><rect x="101" y="16" width="16" height="82" rx="3" fill="#FF796F" /><path d="M16 98h114M16 98V16" fill="none" stroke="#02475B" stroke-width="2" /></g><g transform="translate(103 38) scale(0.8)" ><rect x="0" y="0" width="108" height="78" rx="10" fill="#FFFCEA" stroke="#02475B" stroke-width="2"/><rect x="12" y="16" width="19" height="7" rx="3" fill="#E28DC1" /><rect x="39" y="16" width="55" height="7" rx="3" fill="#F8F3DA" /><rect x="12" y="34" width="58" height="7" rx="3" fill="#2BA6CB" /><rect x="78" y="34" width="16" height="7" rx="3" fill="#F8F3DA" /><rect x="12" y="52" width="32" height="7" rx="3" fill="#F8F3DA" /><rect x="52" y="52" width="42" height="7" rx="3" fill="#FF796F" /></g><path d="M133 139h40m-12-11 12 11-12 11" fill="none" stroke="#02475B" stroke-width="2.5" /><circle cx="185" cy="178" r="7" fill="#FFFCEA" stroke="#02475B" stroke-width="2"/></g></svg></span>
-<div class="cx-pill"><span class="cx-k">Nodo I2 · Sección 2</span><span class="cx-t">Compruebe un cálculo propuesto por IA</span>
-<span class="cx-m">Práctica guiada animada · Aplicación con el saber · Subtema 2.2</span></div>
+<style>
+.cx-banner.cx-curva{container-type:inline-size;display:block;min-height:150px;padding:0 0 16px}
+.cx-curva .cx-pill{display:flex;flex-flow:column;justify-content:center;position:relative;isolation:isolate;margin:0;min-height:134px;width:56%;max-width:none;padding:36px 6% 20px 14%;color:#fffcea;background:transparent;border-radius:0;box-shadow:none;overflow-wrap:anywhere;box-sizing:border-box}
+.cx-curva .cx-silueta{position:absolute;inset:0;z-index:-1;width:100%;height:100%;pointer-events:none}
+.cx-curva .cx-ornamento{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.cx-curva .cx-cat{top:12px;right:12px;transform:rotate(180deg)}
+.cx-curva .cx-emblema{right:9%;width:82px;height:82px}
+@container (max-width:630px){.cx-curva .cx-pill{width:72%;padding-left:17.5%;padding-right:8%}.cx-curva .cx-emblema{display:none}}
+@container (max-width:440px){.cx-curva .cx-pill{width:89%;padding-left:20%;padding-right:10%}.cx-curva .cx-cat{right:5px}}
+</style><div class="cx-banner cx-curva"><svg class="cx-ornamento" viewBox="0 0 760 150" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+<g fill="#02475B"><circle cx="565" cy="21" r="38"/><circle cx="638" cy="161" r="110"/></g>
+<g fill="none" stroke="#FF5245" stroke-width="1"><circle cx="629" cy="18" r="15"/><circle cx="548" cy="75" r="10"/><circle cx="486" cy="137" r="31" opacity=".66"/>
+<path d="M505 119q28 17 52-6l40-40c28-28 72 12 50 35l-47 47M523 145q22-7 37 15" stroke="#FF796F"/></g></svg><span class="cx-emblema"><svg viewBox="0 0 220 216" aria-hidden="true" focusable="false"><g stroke-linecap="round" stroke-linejoin="round"><circle cx="110" cy="108" r="86" fill="#FF796F" /><circle cx="110" cy="108" r="98" fill="none" stroke="#02475B" stroke-width="1.5"/><path d="M110 8v9" stroke="#02475B" stroke-width="2" transform="rotate(0 110 108)"/><path d="M110 8v4" stroke="#02475B" stroke-width="2" transform="rotate(22.5 110 108)"/><path d="M110 8v4" stroke="#02475B" stroke-width="2" transform="rotate(45 110 108)"/><path d="M110 8v4" stroke="#02475B" stroke-width="2" transform="rotate(67.5 110 108)"/><path d="M110 8v9" stroke="#02475B" stroke-width="2" transform="rotate(90 110 108)"/><path d="M110 8v4" stroke="#02475B" stroke-width="2" transform="rotate(112.5 110 108)"/><path d="M110 8v4" stroke="#02475B" stroke-width="2" transform="rotate(135 110 108)"/><path d="M110 8v4" stroke="#02475B" stroke-width="2" transform="rotate(157.5 110 108)"/><path d="M110 8v9" stroke="#02475B" stroke-width="2" transform="rotate(180 110 108)"/><path d="M110 8v4" stroke="#02475B" stroke-width="2" transform="rotate(202.5 110 108)"/><path d="M110 8v4" stroke="#02475B" stroke-width="2" transform="rotate(225 110 108)"/><path d="M110 8v4" stroke="#02475B" stroke-width="2" transform="rotate(247.5 110 108)"/><path d="M110 8v9" stroke="#02475B" stroke-width="2" transform="rotate(270 110 108)"/><path d="M110 8v4" stroke="#02475B" stroke-width="2" transform="rotate(292.5 110 108)"/><path d="M110 8v4" stroke="#02475B" stroke-width="2" transform="rotate(315 110 108)"/><path d="M110 8v4" stroke="#02475B" stroke-width="2" transform="rotate(337.5 110 108)"/><g transform="translate(33 79) scale(0.9)" ><rect x="0" y="0" width="144" height="118" rx="12" fill="#FFFCEA" stroke="#02475B" stroke-width="2"/><path d="M16 29.5h112" fill="none" stroke="#A9A9B7" stroke-width="1.4" /><path d="M16 59h112" fill="none" stroke="#A9A9B7" stroke-width="1.4" /><path d="M16 88.5h112" fill="none" stroke="#A9A9B7" stroke-width="1.4" /><path d="M28.8 12v94" fill="none" stroke="#A9A9B7" stroke-width="1.4" /><path d="M57.6 12v94" fill="none" stroke="#A9A9B7" stroke-width="1.4" /><path d="M86.4 12v94" fill="none" stroke="#A9A9B7" stroke-width="1.4" /><path d="M115.2 12v94" fill="none" stroke="#A9A9B7" stroke-width="1.4" /><rect x="20" y="68" width="16" height="30" rx="3" fill="#2BA6CB" /><rect x="47" y="36" width="16" height="62" rx="3" fill="#FF796F" /><rect x="74" y="53" width="16" height="45" rx="3" fill="#2BA6CB" /><rect x="101" y="16" width="16" height="82" rx="3" fill="#FF796F" /><path d="M16 98h114M16 98V16" fill="none" stroke="#02475B" stroke-width="2" /></g><g transform="translate(103 38) scale(0.8)" ><rect x="0" y="0" width="108" height="78" rx="10" fill="#FFFCEA" stroke="#02475B" stroke-width="2"/><rect x="12" y="16" width="19" height="7" rx="3" fill="#E28DC1" /><rect x="39" y="16" width="55" height="7" rx="3" fill="#F8F3DA" /><rect x="12" y="34" width="58" height="7" rx="3" fill="#2BA6CB" /><rect x="78" y="34" width="16" height="7" rx="3" fill="#F8F3DA" /><rect x="12" y="52" width="32" height="7" rx="3" fill="#F8F3DA" /><rect x="52" y="52" width="42" height="7" rx="3" fill="#FF796F" /></g><path d="M133 139h40m-12-11 12 11-12 11" fill="none" stroke="#02475B" stroke-width="2.5" /><circle cx="185" cy="178" r="7" fill="#FFFCEA" stroke="#02475B" stroke-width="2"/></g></svg></span>
+<div class="cx-pill"><svg class="cx-silueta" viewBox="0 0 411 134" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M22 0H85C103 13 115 16 142 16H345C378 16 399 42 399 74S376 132 345 132H132C99 132 72 108 72 75C72 43 53 14 22 0Z" transform="translate(11 0)" fill="#FF5245"/><path d="M22 0H85C103 13 115 16 142 16H345C378 16 399 42 399 74S376 132 345 132H132C99 132 72 108 72 75C72 43 53 14 22 0Z" fill="#00222D"/></svg><span class="cx-k">Nodo I2 · Sección 2</span><span class="cx-t">Compruebe un cálculo propuesto por IA</span>
+<span class="cx-m">Tutorial con voz · Aplicación con el saber · Subtema 2.2</span></div>
 <span class="cx-cat" aria-hidden="true">Investigación</span></div><hr class="cx-sep">
-<div class="cx-terminos"><div class="cx-nota"><span class="cx-i" aria-hidden="true"><svg viewBox="0 -960 960 960" aria-hidden="true" focusable="false"><path d="M511.01-288.94q12.58-12.54 12.58-31.06v-156.41q0-18.53-12.58-31.06Q498.43-520 480-520t-31.01 12.53q-12.58 12.53-12.58 31.06V-320q0 18.52 12.58 31.06 12.58 12.53 31.01 12.53t31.01-12.53Zm.84-319.15q12.93-12.88 12.93-31.91t-12.87-31.91q-12.88-12.87-31.91-12.87t-31.91 12.87q-12.87 12.88-12.87 31.91t12.93 31.91q12.94 12.87 31.85 12.87 18.91 0 31.85-12.87ZM480-71.87q-84.91 0-159.34-32.12-74.44-32.12-129.5-87.17-55.05-55.06-87.17-129.5Q71.87-395.09 71.87-480t32.12-159.34q32.12-74.44 87.17-129.5 55.06-55.05 129.5-87.17 74.43-32.12 159.34-32.12t159.34 32.12q74.44 32.12 129.5 87.17 55.05 55.06 87.17 129.5 32.12 74.43 32.12 159.34t-32.12 159.34q-32.12 74.44-87.17 129.5-55.06 55.05-129.5 87.17Q564.91-71.87 480-71.87Zm0-91q133.04 0 225.09-92.04 92.04-92.05 92.04-225.09 0-133.04-92.04-225.09-92.05-92.04-225.09-92.04-133.04 0-225.09 92.04-92.04 92.05-92.04 225.09 0 133.04 92.04 225.09 92.05 92.04 225.09 92.04ZM480-480Z"/></svg></span><div><strong class="cx-nt">Práctica guiada animada en preparación</strong><p>Repetirá un cálculo sobre los escritos y cotejará el resultado con la propuesta de la IA.</p></div></div>
-<div class="cx-termino"><strong class="cx-nt">Interactivo complementario</strong><p>Este espacio admite un ejercicio adicional cuando la práctica lo requiera.</p></div></div>
-<div class="cx-avance" role="group" aria-label="Avance en la sección">
-<div class="cx-av-izq"><p class="cx-av-t">Sección 2.2 · Unidad 2 de 3</p><ol class="cx-pasos" style="--cx-p:50%"><li class="cx-paso ya"><i aria-hidden="true"></i><span>1</span><span class="cx-oculto"> · Encuentro con el saber: ¿Cómo se verifica un análisis asistido?</span></li><li class="cx-paso aqui" aria-current="step"><i aria-hidden="true"></i><span>2</span><span class="cx-oculto"> · Aplicación con el saber: Compruebe un cálculo propuesto por IA</span></li><li class="cx-paso"><i aria-hidden="true"></i><span>3</span><span class="cx-oculto"> · Evaluación del saber: ¿Puede comprobarse este resultado?</span></li></ol></div>
-<div class="cx-av-der"><span class="cx-av-k">Lo que sigue</span><span class="cx-av-n">Evaluación del saber: ¿Puede comprobarse este resultado?</span><div class="cx-av-l">La evaluación retomará la pregunta «¿Puede comprobarse este resultado?» en el caso del aula.</div></div></div>
+<span class="cx-etiqueta">Subtema 2.2 · Aplicación con el saber · Tutorial con voz</span>
+<h3>Compruebe un cálculo propuesto por IA</h3>
+<div class="cx-nota"><span class="cx-i" aria-hidden="true"><svg viewBox="0 -960 960 960" aria-hidden="true" focusable="false"><path d="M200-120v-680h360l16 80h224v400H520l-16-80H280v280h-80Zm300-440Zm86 160h134v-240H510l-16-80H280v240h290l16 80Z"/></svg></span><div><strong class="cx-nt">¿Qué hará en esta actividad?</strong><p>Pedirá a una IA la mediana de cada grupo, identificará si la calculó y la comprobará en una hoja de cálculo. Haga clic en el tutorial o pulse Espacio para empezar; se detiene en cada «Su turno» para que lo haga en su computador y «Listo» continúa.</p><div class="cx-duracion"><p><strong>Duración estimada:</strong> 8 minutos.</p></div></div></div>
+<div class="cx-termino cx-guia" style="--cx-acento:#FF796F"><strong class="cx-nt">Pregúntese en cada paso</strong><p class="cx-pregunta">¿La IA explicó, escribió el código o ejecutó el cálculo?</p><p>Al finalizar podrá comprobar por su cuenta un resultado calculado con IA.</p></div>
+
+
 </div>

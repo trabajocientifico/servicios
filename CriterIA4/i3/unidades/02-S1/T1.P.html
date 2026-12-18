@@ -9,7 +9,7 @@
 .cx-pill{position:relative;z-index:1;margin-left:7%;max-width:64%;padding:20px 46px 20px 40px;border-radius:80px;background:#00222D;color:#FFFCEA;box-shadow:12px 0 0 #FF5245}
 .cx-pill .cx-k{display:block;font-size:.72rem;font-weight:700;letter-spacing:.01em;margin-bottom:6px}
 .cx-pill .cx-t{display:block;font-size:1.32rem;font-weight:700;line-height:1.2}
-.cx-pill .cx-m{display:block;margin-top:6px;font-size:.66rem;color:#FF796F;font-weight:600}
+.cx-pill .cx-m{display:block;margin-top:6px;font-size:.66rem;color:#FF796F;font-weight:700}
 .cx-deco{position:absolute;right:0;top:0;height:100%;width:44%;pointer-events:none}
 .cx-emblema{position:absolute;right:46px;top:50%;transform:translateY(-50%);width:118px;height:118px;border-radius:50%;background:#FFFCEA;padding:10px;z-index:1}
 .cx-emblema svg{width:100%;height:100%;display:block}
@@ -21,7 +21,8 @@
 .cx-unidad p{margin:0 0 .9em}
 .cx-unidad ul,.cx-unidad ol{margin:0 0 1em;padding-left:1.4em}
 .cx-unidad li{margin:.35em 0}
-.cx-unidad a{color:#02475B;font-weight:600}
+.cx-unidad a{color:#02475B;font-weight:700}
+.cx-unidad a:focus-visible,.cx-unidad summary:focus-visible{outline:none;box-shadow:0 0 0 4px #FFFCEA,0 0 0 8px #00222D;border-radius:6px}
 .cx-nota{display:flex;gap:16px;align-items:flex-start;margin:24px 0;padding:24px;border-radius:32px;background:#FFFCEA;border:1px solid #E4E0CC;box-shadow:0 11px 6px rgba(0,34,45,.05),0 5px 5px rgba(0,34,45,.09),0 2px 3px rgba(0,34,45,.1)}
 .cx-nota .cx-i{flex:0 0 40px;height:40px;border-radius:50%;background:#02475B;color:#FFFCEA;display:flex;align-items:center;justify-content:center}
 .cx-nota .cx-i svg,.cx-abrir svg{width:24px;height:24px;fill:currentColor}
@@ -31,7 +32,14 @@
 .cx-terminos{display:grid;gap:14px;margin:12px 0 18px}
 .cx-termino{padding:16px 24px;border-radius:24px;background:#FFFCEA;border:1px solid #E4E0CC;border-left:6px solid var(--cx-acento,#FF796F)}
 .cx-termino p{margin:.3em 0 0}
-.cx-etiqueta{display:inline-block;margin:0 0 10px;padding:3px 12px;border-radius:999px;background:#F8F3DA;color:#02475B;font-size:.8rem;font-weight:700}
+.cx-guia,.cx-orientacion{margin:24px 0;padding:22px 26px;border-radius:32px;border:1px solid #E4E0CC;box-shadow:0 11px 6px rgba(0,34,45,.05),0 5px 5px rgba(0,34,45,.09),0 2px 3px rgba(0,34,45,.1)}
+.cx-guia{border-left:6px solid var(--cx-acento,#FF796F)}
+.cx-orientacion{background:#F8F3DA;border-left:6px solid #02475B}
+.cx-orientacion p{margin:.3em 0 0}
+.cx-unidad .cx-pregunta{margin:14px 0;padding-left:16px;border-left:3px solid #02475B;color:#02475B;font-weight:700}
+.cx-unidad .cx-aclaracion{color:#3D4041}
+.cx-duracion{margin-top:16px;padding-top:12px;border-top:1px solid #E4E0CC}
+.cx-etiqueta{display:inline-block;margin:0 0 10px;padding:3px 12px;border-radius:999px;background:#F8F3DA;color:#02475B;font-size:.75rem;font-weight:700}
 .cx-recurso{margin:24px 0 12px;border-radius:24px;overflow:hidden;border:1px solid #E4E0CC;background:#F8F3DA}
 .cx-marco{display:block;width:100%;height:720px;border:0;background:#F8F3DA}
 .cx-marco.cx-video{height:auto;aspect-ratio:16/9}
@@ -48,7 +56,7 @@
 .cx-unidad summary{cursor:pointer;font-weight:700;color:#02475B}
 .cx-unidad details.cx-subtema{background:#FFFCEA;border:1px solid #E4E0CC;border-left:6px solid var(--cx-acento,#FF796F);padding:14px 24px}
 .cx-subtema summary{font-size:1.05rem;line-height:1.35}
-.cx-subtema summary small{display:block;margin-top:2px;font-size:.8rem;font-weight:600;color:#3D4041}
+.cx-subtema summary small{display:block;margin-top:2px;font-size:.8rem;font-weight:700;color:#3D4041}
 .cx-subtema[open] summary{margin-bottom:12px}
 .cx-subtema .cx-termino{background:#fff}
 .cx-avance{display:flex;align-items:stretch;margin:40px 0 0;background:#00222D;color:#FFFCEA;border-top:5px solid #FF796F}
@@ -63,12 +71,12 @@
 .cx-paso.aqui{color:#FFFCEA}
 .cx-paso.aqui i{width:24px;height:24px;margin-top:0;background:#FF5245;border:3px solid #FFFCEA}
 .cx-oculto{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-.cx-av-der{flex:0 0 38%;display:flex;flex-direction:column;justify-content:center;gap:6px;margin:22px 0;padding:6px 28px;border-left:1px solid #2A4B57}
+.cx-av-der{flex:0 0 38%;display:flex;flex-direction:column;justify-content:center;gap:6px;margin:22px 0;padding:6px 28px;border-left:1px solid rgba(255,252,234,.22)}
 .cx-av-k{font-size:.72rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:#FF796F}
 .cx-av-n{font-size:1.05rem;font-weight:700;line-height:1.3;color:#FFFCEA}
-.cx-av-l{font-size:.82rem;line-height:1.45;color:#B8C7CC;margin-top:4px}
+.cx-av-l{font-size:.82rem;line-height:1.45;color:rgba(255,252,234,.82);margin-top:4px}
 @media (max-width:640px){.cx-pill{max-width:78%;margin-left:5%;padding:16px 26px}.cx-emblema{display:none}.cx-marco{height:560px}
-.cx-avance{flex-direction:column}.cx-av-der{margin:0 24px 20px;padding:14px 0 0;border-left:0;border-top:1px solid #2A4B57}}
+.cx-avance{flex-direction:column}.cx-av-der{margin:0 24px 20px;padding:14px 0 0;border-left:0;border-top:1px solid rgba(255,252,234,.22)}}
 .cx-nota+p,.cx-nota+.cx-nota{margin-top:1.25rem}</style>
 <style>
 .cx-banner.cx-curva{container-type:inline-size;display:block;min-height:150px;padding:0 0 16px}
@@ -86,23 +94,23 @@
 <div class="cx-pill"><svg class="cx-silueta" viewBox="0 0 411 134" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M22 0H85C103 13 115 16 142 16H345C378 16 399 42 399 74S376 132 345 132H132C99 132 72 108 72 75C72 43 53 14 22 0Z" transform="translate(11 0)" fill="#FF5245"/><path d="M22 0H85C103 13 115 16 142 16H345C378 16 399 42 399 74S376 132 345 132H132C99 132 72 108 72 75C72 43 53 14 22 0Z" fill="#00222D"/></svg><span class="cx-k">Nodo I3 · Sección 1</span><span class="cx-t">Antes de comenzar</span>
 <span class="cx-m">Encuentro con el saber · Lección: Presentación</span></div>
 <span class="cx-cat" aria-hidden="true">Investigación</span></div><hr class="cx-sep">
-<div class="cx-terminos"><div class="cx-nota"><span class="cx-i" aria-hidden="true"><svg viewBox="0 -960 960 960" aria-hidden="true" focusable="false"><path d="M511.01-288.94q12.58-12.54 12.58-31.06v-156.41q0-18.53-12.58-31.06Q498.43-520 480-520t-31.01 12.53q-12.58 12.53-12.58 31.06V-320q0 18.52 12.58 31.06 12.58 12.53 31.01 12.53t31.01-12.53Zm.84-319.15q12.93-12.88 12.93-31.91t-12.87-31.91q-12.88-12.87-31.91-12.87t-31.91 12.87q-12.87 12.88-12.87 31.91t12.93 31.91q12.94 12.87 31.85 12.87 18.91 0 31.85-12.87ZM480-71.87q-84.91 0-159.34-32.12-74.44-32.12-129.5-87.17-55.05-55.06-87.17-129.5Q71.87-395.09 71.87-480t32.12-159.34q32.12-74.44 87.17-129.5 55.06-55.05 129.5-87.17 74.43-32.12 159.34-32.12t159.34 32.12q74.44 32.12 129.5 87.17 55.05 55.06 87.17 129.5 32.12 74.43 32.12 159.34t-32.12 159.34q-32.12 74.44-87.17 129.5-55.06 55.05-129.5 87.17Q564.91-71.87 480-71.87Zm0-91q133.04 0 225.09-92.04 92.04-92.05 92.04-225.09 0-133.04-92.04-225.09-92.05-92.04-225.09-92.04-133.04 0-225.09 92.04-92.04 92.05-92.04 225.09 0 133.04 92.04 225.09 92.05 92.04 225.09 92.04ZM480-480Z"/></svg></span><div><strong class="cx-nt">La pregunta de esta sección</strong><p>¿Quién responde por un manuscrito cuando la IA interviene en su escritura?</p></div></div>
-<div class="cx-termino"><strong class="cx-nt">Qué explorará</strong><ul><li>Autoría y responsabilidad</li><li>Reglas editoriales para usar IA</li><li>Usos permitidos y datos confidenciales</li></ul></div></div><details><summary>Contexto de la sección</summary><p>Antes de usar una herramienta de IA para escribir conviene saber qué admite el destino del texto. Las editoriales y los organismos de ética de la publicación coinciden en tres ideas: la IA no puede ser autora, quien firma responde por todo el contenido y el uso se declara. Difieren en los detalles —qué se declara, qué imágenes se admiten, qué puede hacer quien revisa—, y esos detalles cambian con frecuencia.</p></details><h3>Conceptos por subtema</h3>
+<div class="cx-terminos"><div class="cx-nota"><span class="cx-i" aria-hidden="true"><svg viewBox="0 -960 960 960" aria-hidden="true" focusable="false"><path d="M478-240q21 0 35.5-14.5T528-290q0-21-14.5-35.5T478-340q-21 0-35.5 14.5T428-290q0 21 14.5 35.5T478-240Zm-36-154h74q0-33 7.5-52t42.5-52q26-26 41-49.5t15-56.5q0-56-41-86t-97-30q-57 0-92.5 30T342-618l66 26q5-18 22.5-39t53.5-21q32 0 48 17.5t16 38.5q0 20-12 37.5T506-526q-44 39-54 59t-10 73Zm38 314q-83 0-156-31.5T197-197q-54-54-85.5-127T80-480q0-83 31.5-156T197-763q54-54 127-85.5T480-880q83 0 156 31.5T763-763q54 54 85.5 127T880-480q0 83-31.5 156T763-197q-54 54-127 85.5T480-80Zm0-80q134 0 227-93t93-227q0-134-93-227t-227-93q-134 0-227 93t-93 227q0 134 93 227t227 93Zm0-320Z"/></svg></span><div><strong class="cx-nt">La pregunta de esta sección</strong><p>¿Quién responde por un manuscrito cuando la IA interviene en su escritura?</p></div></div>
+<div class="cx-termino"><strong class="cx-nt">Qué explorará</strong><ul><li>Autoría y responsabilidad</li><li>Reglas editoriales para usar IA</li><li>Usos permitidos y datos confidenciales</li></ul></div></div><details><summary>Contexto de la sección</summary><p>Antes de usar una herramienta de IA para escribir conviene saber qué admite el destino del texto. Las editoriales y los organismos de ética de la publicación coinciden en tres ideas: la IA no puede ser autora, quien firma responde por todo el contenido y el uso se declara. Difieren en los detalles —qué se declara, qué imágenes se admiten, qué puede hacer quien revisa. Esos detalles cambian con frecuencia.</p></details><h3>Conceptos por subtema</h3>
 <details class="cx-subtema" style="--cx-acento:#FF796F"><summary>Subtema 1.1 · Autoría y responsabilidad<small>3 conceptos clave · 2 h</small></summary>
 <div class="cx-terminos"><div class="cx-termino"><h4>Autoría</h4><p>Ser autor o autora no es solo haber escrito: implica responder por la exactitud y la integridad de cualquier parte del trabajo, aprobar la versión final y aceptar su envío.</p></div>
-<div class="cx-termino"><h4>La IA no es autora</h4><p>El Comité de Ética de la Publicación (COPE) establece que las herramientas de IA no pueden figurar como autoras de un artículo, porque no pueden responsabilizarse del trabajo presentado</p></div>
-<div class="cx-termino"><h4>Responsabilidad</h4><p>Declarar que se usó una herramienta no traslada la responsabilidad.</p><p>Según COPE, quienes firman responden por todo el manuscrito, incluidas las partes redactadas con IA (COPE Council, 2023). En el caso simulado, dos grupos de 56 estudiantes del mismo curso revisaron un escrito: uno con comentarios de IA y otro con la pauta habitual. Si el asistente intercambia los puntajes en el informe, ¿quién debe corregirlos? El equipo que firma debe volver a la rúbrica y a la tabla original.</p></div></div></details>
+<div class="cx-termino"><h4>La IA no es autora</h4><p>El Comité de Ética de la Publicación (COPE) establece que las herramientas de IA no pueden figurar como autoras de un artículo, porque no pueden responsabilizarse del trabajo presentado.</p></div>
+<div class="cx-termino"><h4>Responsabilidad</h4><p>Declarar que se usó una herramienta no traslada la responsabilidad.</p><p>Según COPE, quienes firman son plenamente responsables del contenido del manuscrito, también de las partes producidas por una herramienta de IA (COPE Council, 2023).</p></div></div></details>
 <details class="cx-subtema" style="--cx-acento:#FF796F"><summary>Subtema 1.2 · Reglas editoriales para usar IA<small>4 conceptos clave · 2 h</small></summary>
 <div class="cx-terminos"><div class="cx-termino"><h4>Uso con supervisión</h4><p>Las políticas no prohíben la IA: regulan cómo se usa.</p></div>
-<div class="cx-termino"><h4>Imágenes de investigación</h4><p>Las imágenes tienen reglas propias.</p><p>Una página anotada del escrito puede servir como registro del proceso. Añadirle con IA una corrección que el estudiante nunca hizo alteraría la evidencia.</p></div>
+<div class="cx-termino"><h4>Imágenes de investigación</h4><p>Las imágenes tienen reglas propias.</p><p>Elsevier (2026) distingue tres casos: las imágenes explicativas, como un diagrama de flujo, pueden hacerse con IA si se declara en el pie; las visualizaciones de datos solo si derivan directamente de los datos por un método reproducible; y las imágenes primarias de investigación, como una micrografía o una radiografía, no pueden crearse ni alterarse con IA.</p></div>
 <div class="cx-termino"><h4>Revisión por pares</h4><p>Quien revisa un manuscrito no debe subirlo, ni una parte de él, a una herramienta de IA: puede vulnerar la confidencialidad, los derechos de los autores y los datos personales.</p></div>
-<div class="cx-termino"><h4>Política del destino</h4><p>Por eso la política que vale es la del destino concreto del texto, consultada antes de usar la herramienta y no al final.</p></div></div></details>
+<div class="cx-termino"><h4>Política del destino</h4><p>Por eso la política que vale es la del destino concreto del texto, consultada antes de usar la herramienta y no al final.</p><p>En el ámbito institucional, a la fecha de elaboración de este documento no se identificó una norma de la Universidad Nacional de Colombia que regule el uso de IA en la escritura de la investigación; si se expide, se suma a la política del destino.</p></div></div></details>
 <details class="cx-subtema" style="--cx-acento:#FF796F"><summary>Subtema 1.3 · Usos permitidos y datos confidenciales<small>3 conceptos clave · 2 h</small></summary>
 <div class="cx-terminos"><div class="cx-termino"><h4>Propósito, audiencia y destino</h4><p>Cada producto tiene un propósito, una audiencia y un destino de circulación, y esos tres elementos, junto con la política del destino, determinan qué ayuda de la IA es pertinente.</p></div>
-<div class="cx-termino"><h4>Semáforo de usos</h4><p>Son usos admitidos los que mejoran la forma de un texto propio —ortografía, gramática, claridad— y se revisan.</p><p>Son usos condicionados los que tocan el contenido —reorganizar, traducir, redactar un borrador, hacer una imagen explicativa— y exigen cotejo y declaración.</p><p>No están permitidos los que fabrican resultados, citas, fuentes o imágenes de investigación, ni los que delegan la interpretación.</p></div>
-<div class="cx-termino"><h4>Qué no se sube</h4><p>¿Qué compartir para revisar la redacción del informe? Si el destino y las condiciones de uso lo permiten, un fragmento con los resultados agregados. Los nombres, los escritos identificables y las ocho entrevistas del grupo con IA quedan fuera.</p></div></div></details>
-<div class="cx-nota"><span class="cx-i" aria-hidden="true"><svg viewBox="0 -960 960 960" aria-hidden="true" focusable="false"><path d="M511.01-288.94q12.58-12.54 12.58-31.06v-156.41q0-18.53-12.58-31.06Q498.43-520 480-520t-31.01 12.53q-12.58 12.53-12.58 31.06V-320q0 18.52 12.58 31.06 12.58 12.53 31.01 12.53t31.01-12.53Zm.84-319.15q12.93-12.88 12.93-31.91t-12.87-31.91q-12.88-12.87-31.91-12.87t-31.91 12.87q-12.87 12.88-12.87 31.91t12.93 31.91q12.94 12.87 31.85 12.87 18.91 0 31.85-12.87ZM480-71.87q-84.91 0-159.34-32.12-74.44-32.12-129.5-87.17-55.05-55.06-87.17-129.5Q71.87-395.09 71.87-480t32.12-159.34q32.12-74.44 87.17-129.5 55.06-55.05 129.5-87.17 74.43-32.12 159.34-32.12t159.34 32.12q74.44 32.12 129.5 87.17 55.05 55.06 87.17 129.5 32.12 74.43 32.12 159.34t-32.12 159.34q-32.12 74.44-87.17 129.5-55.06 55.05-129.5 87.17Q564.91-71.87 480-71.87Zm0-91q133.04 0 225.09-92.04 92.04-92.05 92.04-225.09 0-133.04-92.04-225.09-92.05-92.04-225.09-92.04-133.04 0-225.09 92.04-92.04 92.05-92.04 225.09 0 133.04 92.04 225.09 92.05 92.04 225.09 92.04ZM480-480Z"/></svg></span><div><strong class="cx-nt">Dedicación</strong><p>6 horas para esta sección.</p></div></div>
-
+<div class="cx-termino"><h4>Semáforo de usos</h4><p>Son usos admitidos los que mejoran la forma de un texto propio —ortografía, gramática, claridad— y se revisan.</p><p>Son usos condicionados los que tocan el contenido —reorganizar, traducir, redactar un borrador, hacer una imagen explicativa— y exigen cotejo y declaración.</p><p>No están permitidos los que fabrican resultados, citas, fuentes o imágenes de investigación, ni los que delegan la interpretación.</p><p>El color depende, además, de las reglas del destino y del tipo de texto (tema 2).</p></div>
+<div class="cx-termino"><h4>Qué no se sube</h4><p>Antes de subir un borrador se revisa si contiene resultados inéditos, datos de participantes o material de terceros, y se comparte solo el fragmento necesario.</p><p>En Colombia, los datos de participantes son datos personales protegidos por la Ley 1581 de 2012 (Congreso de la República de Colombia, 2012), que exige, entre otras condiciones, la autorización de su titular para tratarlos; el nodo C4 desarrolla esta norma.</p><p>La cautela vale también para la corrección de estilo: aunque es un uso admitido, suele implicar subir el texto completo, con el hallazgo inédito que contiene.</p></div></div></details>
+<div class="cx-nota"><span class="cx-i" aria-hidden="true"><svg viewBox="0 -960 960 960" aria-hidden="true" focusable="false"><path d="m612-292 56-56-148-148v-184h-80v216l172 172ZM480-80q-83 0-156-31.5T197-197q-54-54-85.5-127T80-480q0-83 31.5-156T197-763q54-54 127-85.5T480-880q83 0 156 31.5T763-763q54 54 85.5 127T880-480q0 83-31.5 156T763-197q-54 54-127 85.5T480-80Zm0-400Zm0 320q133 0 226.5-93.5T800-480q0-133-93.5-226.5T480-800q-133 0-226.5 93.5T160-480q0 133 93.5 226.5T480-160Z"/></svg></span><div><strong class="cx-nt">Dedicación</strong><p>6 horas para esta sección.</p></div></div>
+<div class="cx-descarga"><span class="cx-pdf" aria-hidden="true">PDF</span><div><a href="/static/I3_Tema1_lectura_conceptual.pdf" target="_blank" rel="noopener">Lectura conceptual de la Sección 1</a><span>PDF · 7 páginas</span></div></div>
 <div class="cx-avance" role="group" aria-label="Avance en la sección">
 <div class="cx-av-izq"><p class="cx-av-t">Sección 1 · Unidad 1 de 1</p><ol class="cx-pasos cx-uno" style="--cx-p:0%"><li class="cx-paso aqui" aria-current="step"><i aria-hidden="true"></i><span>1</span><span class="cx-oculto"> · Antes de comenzar</span></li></ol></div>
 <div class="cx-av-der"><span class="cx-av-k">Lo que sigue</span><span class="cx-av-n">Encuentro con el saber: ¿Quién responde por un párrafo generado con IA?</span><div class="cx-av-l">Seguirá el viaje de un manuscrito para comprender por qué la IA no puede ser autora y qué responsabilidades asume quien firma.</div></div></div>

@@ -9,7 +9,7 @@
 .cx-pill{position:relative;z-index:1;margin-left:7%;max-width:64%;padding:20px 46px 20px 40px;border-radius:80px;background:#00222D;color:#FFFCEA;box-shadow:12px 0 0 #FF5245}
 .cx-pill .cx-k{display:block;font-size:.72rem;font-weight:700;letter-spacing:.01em;margin-bottom:6px}
 .cx-pill .cx-t{display:block;font-size:1.32rem;font-weight:700;line-height:1.2}
-.cx-pill .cx-m{display:block;margin-top:6px;font-size:.66rem;color:#FF796F;font-weight:600}
+.cx-pill .cx-m{display:block;margin-top:6px;font-size:.66rem;color:#FF796F;font-weight:700}
 .cx-deco{position:absolute;right:0;top:0;height:100%;width:44%;pointer-events:none}
 .cx-emblema{position:absolute;right:46px;top:50%;transform:translateY(-50%);width:118px;height:118px;border-radius:50%;background:#FFFCEA;padding:10px;z-index:1}
 .cx-emblema svg{width:100%;height:100%;display:block}
@@ -21,7 +21,8 @@
 .cx-unidad p{margin:0 0 .9em}
 .cx-unidad ul,.cx-unidad ol{margin:0 0 1em;padding-left:1.4em}
 .cx-unidad li{margin:.35em 0}
-.cx-unidad a{color:#02475B;font-weight:600}
+.cx-unidad a{color:#02475B;font-weight:700}
+.cx-unidad a:focus-visible,.cx-unidad summary:focus-visible{outline:none;box-shadow:0 0 0 4px #FFFCEA,0 0 0 8px #00222D;border-radius:6px}
 .cx-nota{display:flex;gap:16px;align-items:flex-start;margin:24px 0;padding:24px;border-radius:32px;background:#FFFCEA;border:1px solid #E4E0CC;box-shadow:0 11px 6px rgba(0,34,45,.05),0 5px 5px rgba(0,34,45,.09),0 2px 3px rgba(0,34,45,.1)}
 .cx-nota .cx-i{flex:0 0 40px;height:40px;border-radius:50%;background:#02475B;color:#FFFCEA;display:flex;align-items:center;justify-content:center}
 .cx-nota .cx-i svg,.cx-abrir svg{width:24px;height:24px;fill:currentColor}
@@ -31,7 +32,14 @@
 .cx-terminos{display:grid;gap:14px;margin:12px 0 18px}
 .cx-termino{padding:16px 24px;border-radius:24px;background:#FFFCEA;border:1px solid #E4E0CC;border-left:6px solid var(--cx-acento,#FF796F)}
 .cx-termino p{margin:.3em 0 0}
-.cx-etiqueta{display:inline-block;margin:0 0 10px;padding:3px 12px;border-radius:999px;background:#F8F3DA;color:#02475B;font-size:.8rem;font-weight:700}
+.cx-guia,.cx-orientacion{margin:24px 0;padding:22px 26px;border-radius:32px;border:1px solid #E4E0CC;box-shadow:0 11px 6px rgba(0,34,45,.05),0 5px 5px rgba(0,34,45,.09),0 2px 3px rgba(0,34,45,.1)}
+.cx-guia{border-left:6px solid var(--cx-acento,#FF796F)}
+.cx-orientacion{background:#F8F3DA;border-left:6px solid #02475B}
+.cx-orientacion p{margin:.3em 0 0}
+.cx-unidad .cx-pregunta{margin:14px 0;padding-left:16px;border-left:3px solid #02475B;color:#02475B;font-weight:700}
+.cx-unidad .cx-aclaracion{color:#3D4041}
+.cx-duracion{margin-top:16px;padding-top:12px;border-top:1px solid #E4E0CC}
+.cx-etiqueta{display:inline-block;margin:0 0 10px;padding:3px 12px;border-radius:999px;background:#F8F3DA;color:#02475B;font-size:.75rem;font-weight:700}
 .cx-recurso{margin:24px 0 12px;border-radius:24px;overflow:hidden;border:1px solid #E4E0CC;background:#F8F3DA}
 .cx-marco{display:block;width:100%;height:720px;border:0;background:#F8F3DA}
 .cx-marco.cx-video{height:auto;aspect-ratio:16/9}
@@ -48,7 +56,7 @@
 .cx-unidad summary{cursor:pointer;font-weight:700;color:#02475B}
 .cx-unidad details.cx-subtema{background:#FFFCEA;border:1px solid #E4E0CC;border-left:6px solid var(--cx-acento,#FF796F);padding:14px 24px}
 .cx-subtema summary{font-size:1.05rem;line-height:1.35}
-.cx-subtema summary small{display:block;margin-top:2px;font-size:.8rem;font-weight:600;color:#3D4041}
+.cx-subtema summary small{display:block;margin-top:2px;font-size:.8rem;font-weight:700;color:#3D4041}
 .cx-subtema[open] summary{margin-bottom:12px}
 .cx-subtema .cx-termino{background:#fff}
 .cx-avance{display:flex;align-items:stretch;margin:40px 0 0;background:#00222D;color:#FFFCEA;border-top:5px solid #FF796F}
@@ -63,12 +71,12 @@
 .cx-paso.aqui{color:#FFFCEA}
 .cx-paso.aqui i{width:24px;height:24px;margin-top:0;background:#FF5245;border:3px solid #FFFCEA}
 .cx-oculto{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-.cx-av-der{flex:0 0 38%;display:flex;flex-direction:column;justify-content:center;gap:6px;margin:22px 0;padding:6px 28px;border-left:1px solid #2A4B57}
+.cx-av-der{flex:0 0 38%;display:flex;flex-direction:column;justify-content:center;gap:6px;margin:22px 0;padding:6px 28px;border-left:1px solid rgba(255,252,234,.22)}
 .cx-av-k{font-size:.72rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:#FF796F}
 .cx-av-n{font-size:1.05rem;font-weight:700;line-height:1.3;color:#FFFCEA}
-.cx-av-l{font-size:.82rem;line-height:1.45;color:#B8C7CC;margin-top:4px}
+.cx-av-l{font-size:.82rem;line-height:1.45;color:rgba(255,252,234,.82);margin-top:4px}
 @media (max-width:640px){.cx-pill{max-width:78%;margin-left:5%;padding:16px 26px}.cx-emblema{display:none}.cx-marco{height:560px}
-.cx-avance{flex-direction:column}.cx-av-der{margin:0 24px 20px;padding:14px 0 0;border-left:0;border-top:1px solid #2A4B57}}
+.cx-avance{flex-direction:column}.cx-av-der{margin:0 24px 20px;padding:14px 0 0;border-left:0;border-top:1px solid rgba(255,252,234,.22)}}
 .cx-nota+p,.cx-nota+.cx-nota{margin-top:1.25rem}</style>
 <style>
 .cx-banner.cx-curva{container-type:inline-size;display:block;min-height:150px;padding:0 0 16px}
@@ -84,8 +92,12 @@
 <g fill="none" stroke="#FF5245" stroke-width="1"><circle cx="629" cy="18" r="15"/><circle cx="548" cy="75" r="10"/><circle cx="486" cy="137" r="31" opacity=".66"/>
 <path d="M505 119q28 17 52-6l40-40c28-28 72 12 50 35l-47 47M523 145q22-7 37 15" stroke="#FF796F"/></g></svg><span class="cx-emblema"><svg viewBox="0 0 224 216" aria-hidden="true" focusable="false"><g stroke-linecap="round" stroke-linejoin="round"><path d="M22 31 169 11l35 34-15 141L35 203 11 180Z" fill="#2BA6CB" stroke="none" stroke-width="3" /><path d="M169 11 166 48 204 45" fill="#FFFCEA" stroke="none" stroke-width="3" /><path d="M21 178 38 189l137-15" fill="none" stroke="#FFFCEA" stroke-width="2" /><g transform="translate(31 70) scale(1.01)" ><path d="M0 19Q39 2 79 21q40-19 79-2v103q-39-12-79 5-40-17-79-5Z" fill="#2BA6CB" stroke="#02475B" stroke-width="2.5" /><path d="M7 7Q45-5 79 15q34-20 72-8v102q-38-9-72 7-34-16-72-7Z" fill="#FFFCEA" stroke="#02475B" stroke-width="2" /><path d="M79 15v101M19 31q25-6 47 4M19 46q25-6 47 4M19 61q25-6 47 4M19 77q25-6 47 4M92 34q24-10 47-4M92 49q24-10 47-4M92 64q24-10 47-4M92 80q24-10 47-4" fill="none" stroke="#02475B" stroke-width="2" /><path d="M108 5h15v41l-8-6-7 6Z" fill="#FF796F" stroke="none" stroke-width="3" /></g><g transform="translate(66 30) scale(0.8)" ><g transform="translate(0 0) scale(1)" ><rect x="0" y="0" width="115" height="78" rx="8" fill="#FFFCEA" stroke="#02475B" stroke-width="2"/><g transform="translate(12 12) scale(0.45)" ><g transform="translate(0 0) scale(1)" ><path d="M0 20Q0 0 18 0v8q-9 0-9 9h9v19H0Zm28 0Q28 0 46 0v8q-9 0-9 9h9v19H28Z" fill="#02475B" stroke="none" stroke-width="3" /></g></g><path d="M44 20h55M44 31h42M14 50h84M14 62h61" fill="none" stroke="#02475B" stroke-width="2" /></g></g><path d="M144 151h35m-10-8 10 8-10 8" fill="none" stroke="#02475B" stroke-width="2.5" /><path d="M200 182v16m-8-8h16" fill="none" stroke="#02475B" stroke-width="2" /><circle cx="16" cy="18" r="4" fill="#2BA6CB" /></g></svg></span>
 <div class="cx-pill"><svg class="cx-silueta" viewBox="0 0 411 134" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M22 0H85C103 13 115 16 142 16H345C378 16 399 42 399 74S376 132 345 132H132C99 132 72 108 72 75C72 43 53 14 22 0Z" transform="translate(11 0)" fill="#FF5245"/><path d="M22 0H85C103 13 115 16 142 16H345C378 16 399 42 399 74S376 132 345 132H132C99 132 72 108 72 75C72 43 53 14 22 0Z" fill="#00222D"/></svg><span class="cx-k">Nodo I3 · Sección 3</span><span class="cx-t">Registre los cambios en una bitácora</span>
-<span class="cx-m">Bitácora · Aplicación del saber · Subtema 3.3</span></div>
+<span class="cx-m">Bitácora · Aplicación con el saber · Subtema 3.3</span></div>
 <span class="cx-cat" aria-hidden="true">Investigación</span></div><hr class="cx-sep">
-<div class="cx-terminos"><div class="cx-nota"><span class="cx-i" aria-hidden="true"><svg viewBox="0 -960 960 960" aria-hidden="true" focusable="false"><path d="M511.01-288.94q12.58-12.54 12.58-31.06v-156.41q0-18.53-12.58-31.06Q498.43-520 480-520t-31.01 12.53q-12.58 12.53-12.58 31.06V-320q0 18.52 12.58 31.06 12.58 12.53 31.01 12.53t31.01-12.53Zm.84-319.15q12.93-12.88 12.93-31.91t-12.87-31.91q-12.88-12.87-31.91-12.87t-31.91 12.87q-12.87 12.88-12.87 31.91t12.93 31.91q12.94 12.87 31.85 12.87 18.91 0 31.85-12.87ZM480-71.87q-84.91 0-159.34-32.12-74.44-32.12-129.5-87.17-55.05-55.06-87.17-129.5Q71.87-395.09 71.87-480t32.12-159.34q32.12-74.44 87.17-129.5 55.06-55.05 129.5-87.17 74.43-32.12 159.34-32.12t159.34 32.12q74.44 32.12 129.5 87.17 55.05 55.06 87.17 129.5 32.12 74.43 32.12 159.34t-32.12 159.34q-32.12 74.44-87.17 129.5-55.06 55.05-129.5 87.17Q564.91-71.87 480-71.87Zm0-91q133.04 0 225.09-92.04 92.04-92.05 92.04-225.09 0-133.04-92.04-225.09-92.05-92.04-225.09-92.04-133.04 0-225.09 92.04-92.04 92.05-92.04 225.09 0 133.04 92.04 225.09 92.05 92.04 225.09 92.04ZM480-480Z"/></svg></span><div><strong class="cx-nt">Qué hará en esta actividad</strong><p>Construirá y descargará una bitácora depurada de insumos, interacciones, versiones y decisiones tomando como guía la entrada D1–R1.</p></div></div>
-<div class="cx-termino"><strong class="cx-nt">Cómo participar</strong><p>Consulte el modelo D1–R1. Complete y guarde la entrada D1–R2. Revise la privacidad, responda la reflexión y descargue su bitácora en formato .txt.</p></div></div>
+<span class="cx-etiqueta">Subtema 3.3 · Aplicación con el saber · Bitácora</span>
+<h3>Registre los cambios en una bitácora</h3>
+<div class="cx-nota"><span class="cx-i" aria-hidden="true"><svg viewBox="0 -960 960 960" aria-hidden="true" focusable="false"><path d="M200-120v-680h360l16 80h224v400H520l-16-80H280v280h-80Zm300-440Zm86 160h134v-240H510l-16-80H280v240h290l16 80Z"/></svg></span><div><strong class="cx-nt">¿Qué hará en esta actividad?</strong><p>Construirá una bitácora depurada de insumos, interacciones, versiones y decisiones con la entrada D1–R1 como guía. Complete y guarde la entrada D1–R2, revise la privacidad, responda la reflexión y descargue su bitácora en formato .txt.</p><div class="cx-duracion"><p><strong>Duración estimada:</strong> 10 minutos.</p></div></div></div>
+<div class="cx-termino cx-guia" style="--cx-acento:#FF796F"><strong class="cx-nt">Pregúntese en cada entrada</strong><p class="cx-pregunta">¿Otra persona podría seguir esta decisión con lo que dejó registrado?</p><p>Al finalizar tendrá una bitácora que permite revisar el proceso.</p></div>
+
+
 </div>

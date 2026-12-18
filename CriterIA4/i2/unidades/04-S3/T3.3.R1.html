@@ -9,7 +9,7 @@
 .cx-pill{position:relative;z-index:1;margin-left:7%;max-width:64%;padding:20px 46px 20px 40px;border-radius:80px;background:#00222D;color:#FFFCEA;box-shadow:12px 0 0 #FF5245}
 .cx-pill .cx-k{display:block;font-size:.72rem;font-weight:700;letter-spacing:.01em;margin-bottom:6px}
 .cx-pill .cx-t{display:block;font-size:1.32rem;font-weight:700;line-height:1.2}
-.cx-pill .cx-m{display:block;margin-top:6px;font-size:.66rem;color:#FF796F;font-weight:600}
+.cx-pill .cx-m{display:block;margin-top:6px;font-size:.66rem;color:#FF796F;font-weight:700}
 .cx-deco{position:absolute;right:0;top:0;height:100%;width:44%;pointer-events:none}
 .cx-emblema{position:absolute;right:46px;top:50%;transform:translateY(-50%);width:118px;height:118px;border-radius:50%;background:#FFFCEA;padding:10px;z-index:1}
 .cx-emblema svg{width:100%;height:100%;display:block}
@@ -21,7 +21,8 @@
 .cx-unidad p{margin:0 0 .9em}
 .cx-unidad ul,.cx-unidad ol{margin:0 0 1em;padding-left:1.4em}
 .cx-unidad li{margin:.35em 0}
-.cx-unidad a{color:#02475B;font-weight:600}
+.cx-unidad a{color:#02475B;font-weight:700}
+.cx-unidad a:focus-visible,.cx-unidad summary:focus-visible{outline:none;box-shadow:0 0 0 4px #FFFCEA,0 0 0 8px #00222D;border-radius:6px}
 .cx-nota{display:flex;gap:16px;align-items:flex-start;margin:24px 0;padding:24px;border-radius:32px;background:#FFFCEA;border:1px solid #E4E0CC;box-shadow:0 11px 6px rgba(0,34,45,.05),0 5px 5px rgba(0,34,45,.09),0 2px 3px rgba(0,34,45,.1)}
 .cx-nota .cx-i{flex:0 0 40px;height:40px;border-radius:50%;background:#02475B;color:#FFFCEA;display:flex;align-items:center;justify-content:center}
 .cx-nota .cx-i svg,.cx-abrir svg{width:24px;height:24px;fill:currentColor}
@@ -31,7 +32,14 @@
 .cx-terminos{display:grid;gap:14px;margin:12px 0 18px}
 .cx-termino{padding:16px 24px;border-radius:24px;background:#FFFCEA;border:1px solid #E4E0CC;border-left:6px solid var(--cx-acento,#FF796F)}
 .cx-termino p{margin:.3em 0 0}
-.cx-etiqueta{display:inline-block;margin:0 0 10px;padding:3px 12px;border-radius:999px;background:#F8F3DA;color:#02475B;font-size:.8rem;font-weight:700}
+.cx-guia,.cx-orientacion{margin:24px 0;padding:22px 26px;border-radius:32px;border:1px solid #E4E0CC;box-shadow:0 11px 6px rgba(0,34,45,.05),0 5px 5px rgba(0,34,45,.09),0 2px 3px rgba(0,34,45,.1)}
+.cx-guia{border-left:6px solid var(--cx-acento,#FF796F)}
+.cx-orientacion{background:#F8F3DA;border-left:6px solid #02475B}
+.cx-orientacion p{margin:.3em 0 0}
+.cx-unidad .cx-pregunta{margin:14px 0;padding-left:16px;border-left:3px solid #02475B;color:#02475B;font-weight:700}
+.cx-unidad .cx-aclaracion{color:#3D4041}
+.cx-duracion{margin-top:16px;padding-top:12px;border-top:1px solid #E4E0CC}
+.cx-etiqueta{display:inline-block;margin:0 0 10px;padding:3px 12px;border-radius:999px;background:#F8F3DA;color:#02475B;font-size:.75rem;font-weight:700}
 .cx-recurso{margin:24px 0 12px;border-radius:24px;overflow:hidden;border:1px solid #E4E0CC;background:#F8F3DA}
 .cx-marco{display:block;width:100%;height:720px;border:0;background:#F8F3DA}
 .cx-marco.cx-video{height:auto;aspect-ratio:16/9}
@@ -48,7 +56,7 @@
 .cx-unidad summary{cursor:pointer;font-weight:700;color:#02475B}
 .cx-unidad details.cx-subtema{background:#FFFCEA;border:1px solid #E4E0CC;border-left:6px solid var(--cx-acento,#FF796F);padding:14px 24px}
 .cx-subtema summary{font-size:1.05rem;line-height:1.35}
-.cx-subtema summary small{display:block;margin-top:2px;font-size:.8rem;font-weight:600;color:#3D4041}
+.cx-subtema summary small{display:block;margin-top:2px;font-size:.8rem;font-weight:700;color:#3D4041}
 .cx-subtema[open] summary{margin-bottom:12px}
 .cx-subtema .cx-termino{background:#fff}
 .cx-avance{display:flex;align-items:stretch;margin:40px 0 0;background:#00222D;color:#FFFCEA;border-top:5px solid #FF796F}
@@ -63,21 +71,88 @@
 .cx-paso.aqui{color:#FFFCEA}
 .cx-paso.aqui i{width:24px;height:24px;margin-top:0;background:#FF5245;border:3px solid #FFFCEA}
 .cx-oculto{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-.cx-av-der{flex:0 0 38%;display:flex;flex-direction:column;justify-content:center;gap:6px;margin:22px 0;padding:6px 28px;border-left:1px solid #2A4B57}
+.cx-av-der{flex:0 0 38%;display:flex;flex-direction:column;justify-content:center;gap:6px;margin:22px 0;padding:6px 28px;border-left:1px solid rgba(255,252,234,.22)}
 .cx-av-k{font-size:.72rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:#FF796F}
 .cx-av-n{font-size:1.05rem;font-weight:700;line-height:1.3;color:#FFFCEA}
-.cx-av-l{font-size:.82rem;line-height:1.45;color:#B8C7CC;margin-top:4px}
+.cx-av-l{font-size:.82rem;line-height:1.45;color:rgba(255,252,234,.82);margin-top:4px}
 @media (max-width:640px){.cx-pill{max-width:78%;margin-left:5%;padding:16px 26px}.cx-emblema{display:none}.cx-marco{height:560px}
-.cx-avance{flex-direction:column}.cx-av-der{margin:0 24px 20px;padding:14px 0 0;border-left:0;border-top:1px solid #2A4B57}}
+.cx-avance{flex-direction:column}.cx-av-der{margin:0 24px 20px;padding:14px 0 0;border-left:0;border-top:1px solid rgba(255,252,234,.22)}}
 </style>
-<div class="cx-banner"><span class="cx-ola" aria-hidden="true"></span><svg class="cx-deco" viewBox="0 0 300 150" preserveAspectRatio="xMaxYMid slice" aria-hidden="true">
-<circle cx="250" cy="150" r="88" fill="#02475B"/><circle cx="118" cy="22" r="36" fill="#02475B"/><circle cx="178" cy="14" r="17" fill="none" stroke="#FF5245" stroke-width="2"/>
-<circle cx="94" cy="98" r="10" fill="none" stroke="#FF5245" stroke-width="2"/><circle cx="214" cy="118" r="40" fill="none" stroke="#FF5245" stroke-width="1.5" opacity=".7"/></svg><span class="cx-emblema"><svg viewBox="0 0 220 216" aria-hidden="true" focusable="false"><g stroke-linecap="round" stroke-linejoin="round"><circle cx="110" cy="108" r="86" fill="#6E3CFA" /><circle cx="110" cy="108" r="98" fill="none" stroke="#02475B" stroke-width="1.5"/><path d="M110 8v9" stroke="#02475B" stroke-width="2" transform="rotate(0 110 108)"/><path d="M110 8v4" stroke="#02475B" stroke-width="2" transform="rotate(22.5 110 108)"/><path d="M110 8v4" stroke="#02475B" stroke-width="2" transform="rotate(45 110 108)"/><path d="M110 8v4" stroke="#02475B" stroke-width="2" transform="rotate(67.5 110 108)"/><path d="M110 8v9" stroke="#02475B" stroke-width="2" transform="rotate(90 110 108)"/><path d="M110 8v4" stroke="#02475B" stroke-width="2" transform="rotate(112.5 110 108)"/><path d="M110 8v4" stroke="#02475B" stroke-width="2" transform="rotate(135 110 108)"/><path d="M110 8v4" stroke="#02475B" stroke-width="2" transform="rotate(157.5 110 108)"/><path d="M110 8v9" stroke="#02475B" stroke-width="2" transform="rotate(180 110 108)"/><path d="M110 8v4" stroke="#02475B" stroke-width="2" transform="rotate(202.5 110 108)"/><path d="M110 8v4" stroke="#02475B" stroke-width="2" transform="rotate(225 110 108)"/><path d="M110 8v4" stroke="#02475B" stroke-width="2" transform="rotate(247.5 110 108)"/><path d="M110 8v9" stroke="#02475B" stroke-width="2" transform="rotate(270 110 108)"/><path d="M110 8v4" stroke="#02475B" stroke-width="2" transform="rotate(292.5 110 108)"/><path d="M110 8v4" stroke="#02475B" stroke-width="2" transform="rotate(315 110 108)"/><path d="M110 8v4" stroke="#02475B" stroke-width="2" transform="rotate(337.5 110 108)"/><g transform="translate(54 39) scale(1.1)" ><g transform="translate(0 0) scale(1)" ><path d="M61 8v103m-30 0h60M14 35 108 22M23 34 9 72m14-38 14 38m59-48L81 65m15-41 15 41" fill="none" stroke="#02475B" stroke-width="3" /><path d="M2 72h43a22 22 0 0 1-43 0Z" fill="#2BA6CB" stroke="#02475B" stroke-width="2" /><path d="M74 65h44a22 22 0 0 1-44 0Z" fill="#E28DC1" stroke="#02475B" stroke-width="2" /><circle cx="61" cy="29" r="6" fill="#FFFCEA" stroke="#02475B" stroke-width="2"/></g></g><g transform="translate(123 135) scale(0.42)" ><g transform="translate(0 0) scale(1)" ><circle cx="50" cy="50" r="48" fill="#FFFCEA" stroke="#02475B" stroke-width="3"/><circle cx="50" cy="50" r="38" fill="#F8F3DA" /><path d="M50 7v10M50 83v10M7 50h10M83 50h10" fill="none" stroke="#02475B" stroke-width="2" /><path d="M66 25 54 55 35 75 45 45Z" fill="#FF796F" stroke="#02475B" stroke-width="2" /><path d="M66 25 54 55 45 45Z" fill="#02475B" stroke="none" stroke-width="3" /><circle cx="50" cy="50" r="4" fill="#FFFCEA" /><circle cx="50" cy="50" r="2" fill="#02475B" /></g></g><rect x="25" y="143" width="37" height="16" rx="4" fill="#FFFCEA" /><circle cx="185" cy="178" r="7" fill="#FFFCEA" stroke="#02475B" stroke-width="2"/></g></svg></span>
-<div class="cx-pill"><span class="cx-k">Nodo I2 · Sección 3</span><span class="cx-t">¿Qué puede saber un modelo sobre el estudio?</span>
+<style>
+.cx-banner.cx-curva{container-type:inline-size;display:block;min-height:150px;padding:0 0 16px}
+.cx-curva .cx-pill{display:flex;flex-flow:column;justify-content:center;position:relative;isolation:isolate;margin:0;min-height:134px;width:56%;max-width:none;padding:36px 6% 20px 14%;color:#fffcea;background:transparent;border-radius:0;box-shadow:none;overflow-wrap:anywhere;box-sizing:border-box}
+.cx-curva .cx-silueta{position:absolute;inset:0;z-index:-1;width:100%;height:100%;pointer-events:none}
+.cx-curva .cx-ornamento{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.cx-curva .cx-cat{top:12px;right:12px;transform:rotate(180deg)}
+.cx-curva .cx-emblema{right:9%;width:82px;height:82px}
+@container (max-width:630px){.cx-curva .cx-pill{width:72%;padding-left:17.5%;padding-right:8%}.cx-curva .cx-emblema{display:none}}
+@container (max-width:440px){.cx-curva .cx-pill{width:89%;padding-left:20%;padding-right:10%}.cx-curva .cx-cat{right:5px}}
+</style><div class="cx-banner cx-curva"><svg class="cx-ornamento" viewBox="0 0 760 150" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+<g fill="#02475B"><circle cx="565" cy="21" r="38"/><circle cx="638" cy="161" r="110"/></g>
+<g fill="none" stroke="#FF5245" stroke-width="1"><circle cx="629" cy="18" r="15"/><circle cx="548" cy="75" r="10"/><circle cx="486" cy="137" r="31" opacity=".66"/>
+<path d="M505 119q28 17 52-6l40-40c28-28 72 12 50 35l-47 47M523 145q22-7 37 15" stroke="#FF796F"/></g></svg><span class="cx-emblema"><svg viewBox="0 0 220 216" aria-hidden="true" focusable="false"><g stroke-linecap="round" stroke-linejoin="round"><circle cx="110" cy="108" r="86" fill="#6E3CFA" /><circle cx="110" cy="108" r="98" fill="none" stroke="#02475B" stroke-width="1.5"/><path d="M110 8v9" stroke="#02475B" stroke-width="2" transform="rotate(0 110 108)"/><path d="M110 8v4" stroke="#02475B" stroke-width="2" transform="rotate(22.5 110 108)"/><path d="M110 8v4" stroke="#02475B" stroke-width="2" transform="rotate(45 110 108)"/><path d="M110 8v4" stroke="#02475B" stroke-width="2" transform="rotate(67.5 110 108)"/><path d="M110 8v9" stroke="#02475B" stroke-width="2" transform="rotate(90 110 108)"/><path d="M110 8v4" stroke="#02475B" stroke-width="2" transform="rotate(112.5 110 108)"/><path d="M110 8v4" stroke="#02475B" stroke-width="2" transform="rotate(135 110 108)"/><path d="M110 8v4" stroke="#02475B" stroke-width="2" transform="rotate(157.5 110 108)"/><path d="M110 8v9" stroke="#02475B" stroke-width="2" transform="rotate(180 110 108)"/><path d="M110 8v4" stroke="#02475B" stroke-width="2" transform="rotate(202.5 110 108)"/><path d="M110 8v4" stroke="#02475B" stroke-width="2" transform="rotate(225 110 108)"/><path d="M110 8v4" stroke="#02475B" stroke-width="2" transform="rotate(247.5 110 108)"/><path d="M110 8v9" stroke="#02475B" stroke-width="2" transform="rotate(270 110 108)"/><path d="M110 8v4" stroke="#02475B" stroke-width="2" transform="rotate(292.5 110 108)"/><path d="M110 8v4" stroke="#02475B" stroke-width="2" transform="rotate(315 110 108)"/><path d="M110 8v4" stroke="#02475B" stroke-width="2" transform="rotate(337.5 110 108)"/><g transform="translate(54 39) scale(1.1)" ><g transform="translate(0 0) scale(1)" ><path d="M61 8v103m-30 0h60M14 35 108 22M23 34 9 72m14-38 14 38m59-48L81 65m15-41 15 41" fill="none" stroke="#02475B" stroke-width="3" /><path d="M2 72h43a22 22 0 0 1-43 0Z" fill="#2BA6CB" stroke="#02475B" stroke-width="2" /><path d="M74 65h44a22 22 0 0 1-44 0Z" fill="#E28DC1" stroke="#02475B" stroke-width="2" /><circle cx="61" cy="29" r="6" fill="#FFFCEA" stroke="#02475B" stroke-width="2"/></g></g><g transform="translate(123 135) scale(0.42)" ><g transform="translate(0 0) scale(1)" ><circle cx="50" cy="50" r="48" fill="#FFFCEA" stroke="#02475B" stroke-width="3"/><circle cx="50" cy="50" r="38" fill="#F8F3DA" /><path d="M50 7v10M50 83v10M7 50h10M83 50h10" fill="none" stroke="#02475B" stroke-width="2" /><path d="M66 25 54 55 35 75 45 45Z" fill="#FF796F" stroke="#02475B" stroke-width="2" /><path d="M66 25 54 55 45 45Z" fill="#02475B" stroke="none" stroke-width="3" /><circle cx="50" cy="50" r="4" fill="#FFFCEA" /><circle cx="50" cy="50" r="2" fill="#02475B" /></g></g><rect x="25" y="143" width="37" height="16" rx="4" fill="#FFFCEA" /><circle cx="185" cy="178" r="7" fill="#FFFCEA" stroke="#02475B" stroke-width="2"/></g></svg></span>
+<div class="cx-pill"><svg class="cx-silueta" viewBox="0 0 411 134" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M22 0H85C103 13 115 16 142 16H345C378 16 399 42 399 74S376 132 345 132H132C99 132 72 108 72 75C72 43 53 14 22 0Z" transform="translate(11 0)" fill="#FF5245"/><path d="M22 0H85C103 13 115 16 142 16H345C378 16 399 42 399 74S376 132 345 132H132C99 132 72 108 72 75C72 43 53 14 22 0Z" fill="#00222D"/></svg><span class="cx-k">Nodo I2 · Sección 3</span><span class="cx-t">¿Qué puede saber un modelo sobre el estudio?</span>
 <span class="cx-m">Animación cinematográfica · Encuentro con el saber · Subtema 3.3</span></div>
 <span class="cx-cat" aria-hidden="true">Investigación</span></div><hr class="cx-sep">
-<div class="cx-terminos"><!--ficha-i2--><div class="cx-nota"><span class="cx-i" aria-hidden="true"><svg viewBox="0 -960 960 960" aria-hidden="true" focusable="false"><path d="M511.01-288.94q12.58-12.54 12.58-31.06v-156.41q0-18.53-12.58-31.06Q498.43-520 480-520t-31.01 12.53q-12.58 12.53-12.58 31.06V-320q0 18.52 12.58 31.06 12.58 12.53 31.01 12.53t31.01-12.53Zm.84-319.15q12.93-12.88 12.93-31.91t-12.87-31.91q-12.88-12.87-31.91-12.87t-31.91 12.87q-12.87 12.88-12.87 31.91t12.93 31.91q12.94 12.87 31.85 12.87 18.91 0 31.85-12.87ZM480-71.87q-84.91 0-159.34-32.12-74.44-32.12-129.5-87.17-55.05-55.06-87.17-129.5Q71.87-395.09 71.87-480t32.12-159.34q32.12-74.44 87.17-129.5 55.06-55.05 129.5-87.17 74.43-32.12 159.34-32.12t159.34 32.12q74.44 32.12 129.5 87.17 55.05 55.06 87.17 129.5 32.12 74.43 32.12 159.34t-32.12 159.34q-32.12 74.44-87.17 129.5-55.06 55.05-129.5 87.17Q564.91-71.87 480-71.87Zm0-91q133.04 0 225.09-92.04 92.04-92.05 92.04-225.09 0-133.04-92.04-225.09-92.05-92.04-225.09-92.04-133.04 0-225.09 92.04-92.04 92.05-92.04 225.09 0 133.04 92.04 225.09 92.05 92.04 225.09 92.04ZM480-480Z"/></svg></span><div><strong class="cx-nt">Animación cinematográfica en preparación</strong><p>Reconocerá cuándo la explicación de la IA atribuye al estudiantado una intención que los datos no muestran.</p></div></div><!--/ficha-i2--></div>
+<span class="cx-etiqueta">Subtema 3.3 · Encuentro con el saber · Animación cinematográfica</span>
+<h3>¿Qué puede saber un modelo sobre el estudio?</h3>
+<div class="cx-nota"><span class="cx-i" aria-hidden="true"><svg viewBox="0 -960 960 960" aria-hidden="true" focusable="false"><path d="M200-120v-680h360l16 80h224v400H520l-16-80H280v280h-80Zm300-440Zm86 160h134v-240H510l-16-80H280v240h290l16 80Z"/></svg></span><div><strong class="cx-nt">¿Qué hará en esta actividad?</strong><p>Reconocerá cuándo la explicación de la IA atribuye al estudiantado una intención que los datos no muestran.</p></div></div>
+<div class="cx-termino cx-guia" style="--cx-acento:#FF796F"><strong class="cx-nt">Observe durante el recorrido</strong><p>Mientras explora, tenga presente esta pregunta:</p><p class="cx-pregunta">¿Esta explicación está respaldada por evidencia o solo es plausible?</p><p class="cx-aclaracion">No necesita escribir una respuesta en este momento. La pregunta le ayudará a orientar su observación.</p></div>
+
+<div class="cx-terminos"><!--ficha-i2--><div class="cx-nota"><span class="cx-i" aria-hidden="true"><svg viewBox="0 -960 960 960" aria-hidden="true" focusable="false"><path d="M511.01-288.94q12.58-12.54 12.58-31.06v-156.41q0-18.53-12.58-31.06Q498.43-520 480-520t-31.01 12.53q-12.58 12.53-12.58 31.06V-320q0 18.52 12.58 31.06 12.58 12.53 31.01 12.53t31.01-12.53Zm.84-319.15q12.93-12.88 12.93-31.91t-12.87-31.91q-12.88-12.87-31.91-12.87t-31.91 12.87q-12.87 12.88-12.87 31.91t12.93 31.91q12.94 12.87 31.85 12.87 18.91 0 31.85-12.87ZM480-71.87q-84.91 0-159.34-32.12-74.44-32.12-129.5-87.17-55.05-55.06-87.17-129.5Q71.87-395.09 71.87-480t32.12-159.34q32.12-74.44 87.17-129.5 55.06-55.05 129.5-87.17 74.43-32.12 159.34-32.12t159.34 32.12q74.44 32.12 129.5 87.17 55.05 55.06 87.17 129.5 32.12 74.43 32.12 159.34t-32.12 159.34q-32.12 74.44-87.17 129.5-55.06 55.05-129.5 87.17Q564.91-71.87 480-71.87Zm0-91q133.04 0 225.09-92.04 92.04-92.05 92.04-225.09 0-133.04-92.04-225.09-92.05-92.04-225.09-92.04-133.04 0-225.09 92.04-92.04 92.05-92.04 225.09 0 133.04 92.04 225.09 92.05 92.04 225.09 92.04ZM480-480Z"/></svg></span><div><strong class="cx-nt">Animación cinematográfica en preparación</strong><p>Se incorporará en este espacio. Mientras tanto, puede avanzar con la lectura del subtema.</p></div></div><!--/ficha-i2--></div><style>
+.cx-unidad .i2-lectura{margin:28px 0 8px;padding:24px 28px;border-radius:32px;background:#fff;border:1px solid #E4E0CC;box-shadow:0 11px 6px rgba(0,34,45,.04),0 2px 3px rgba(0,34,45,.08)}
+.cx-unidad .i2-k{display:inline-block;padding:6px 14px;border-radius:999px;background:#FF796F;color:#00222D;font-weight:700;font-size:.8rem}
+.cx-unidad .i2-lectura h3{margin:.6em 0 .6em}
+.cx-unidad .i2-lectura h4{margin:1.6em 0 .35em}
+.cx-unidad .i2-lectura p,.cx-unidad .i2-texto p{line-height:1.6}
+.cx-unidad ul.i2-indice{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin:0}
+.cx-unidad ul.i2-indice li{margin:0;padding:6px 13px;border-radius:999px;background:#F8F3DA;font-size:.85rem;font-weight:700}
+.cx-unidad .i2-caja{margin:20px 0;padding:16px 20px;border-radius:22px;background:#FFFCEA;border:1px solid #E4E0CC;border-left:6px solid #FF796F}
+.cx-unidad .i2-caja[data-t="cuidado"]{background:#FFE6A3;border-color:#443200;border-left-color:#443200;color:#443200}
+.cx-unidad .i2-caja[data-t="cuidado"]>strong{color:#443200}
+.cx-unidad .i2-caja[data-t="accion"]{background:#F3F4FF;border-color:#E4E0CC;border-left-color:#02475B}
+.cx-unidad .i2-caja[data-t="mas"]{border-left-color:#02475B}
+.cx-unidad .i2-caja>strong{display:block;margin-bottom:6px;color:#00222D}
+.cx-unidad .i2-caja>:last-child{margin-bottom:0}
+.cx-unidad .i2-prompt{margin:12px 0 0;padding:14px 16px;border-radius:16px;background:#fff;border:2px dashed #02475B}
+.cx-unidad .i2-prompt b{display:block;font-size:.78rem;color:#02475B;margin-bottom:4px}
+.cx-unidad .i2-fig{margin:24px 0}
+.cx-unidad .i2-fig img{display:block;width:100%;height:auto;border-radius:24px;border:1px solid #E4E0CC;background:#fff}
+.cx-unidad .i2-fig figcaption{margin-top:8px;font-size:.85rem;color:#3D4041}
+.cx-unidad ul.i2-ruta{list-style:none;padding:0;margin:12px 0 20px;display:grid;gap:12px}
+.cx-unidad ul.i2-ruta li{margin:0}
+.cx-unidad ul.i2-ruta a{display:block;padding:14px 20px;border-radius:24px;background:#FFFCEA;border:1px solid #E4E0CC;border-left:6px solid #FF796F;color:#00222D;text-decoration:none}
+.cx-unidad ul.i2-ruta a:hover{background:#fff}
+.cx-unidad ul.i2-ruta a:focus-visible,.cx-unidad a.i2-boton:focus-visible{outline:none;box-shadow:0 0 0 4px #FFFCEA,0 0 0 8px #00222D}
+.cx-unidad ul.i2-ruta b{display:block}
+.cx-unidad ul.i2-ruta small{display:block;margin-top:2px;font-size:.84rem;font-weight:400;color:#3D4041}
+.cx-unidad a.i2-boton{display:inline-flex;align-items:center;min-height:44px;margin:6px 0 16px;padding:8px 20px;border-radius:999px;background:#02475B;color:#FFFCEA;text-decoration:none;font-weight:700}
+.cx-unidad .i2-cita{margin:0 0 20px;padding:20px 24px;border-radius:32px;background:#F8F3DA;font-size:1.06rem;line-height:1.6}
+.cx-unidad .i2-cita b{display:block;margin-bottom:6px;font-size:.8rem;color:#02475B}
+.cx-unidad .i2-cita p:last-child{margin-bottom:0}
+.cx-unidad .i2-hoja{margin:14px 0 20px;padding:20px 24px;border-radius:28px;background:#fff;border:2px solid #00222D}
+.cx-unidad .i2-hoja h4{margin:0 0 .5em;color:#00222D}
+.cx-unidad .i2-hoja h4:not(:first-child){margin-top:1.3em}
+.cx-unidad .i2-hoja ul,.cx-unidad .i2-hoja ol{margin:0;padding-left:1.3em}
+.cx-unidad ul.i2-casillas{list-style:none;padding-left:0}
+.cx-unidad ul.i2-casillas li{position:relative;padding-left:30px;margin:.6em 0}
+.cx-unidad ul.i2-casillas li::before{content:"";position:absolute;left:0;top:.15em;width:18px;height:18px;border-radius:6px;border:2px solid #02475B;background:#FFFCEA}
+.cx-unidad .i2-renglon{display:block;height:1.9em;border-bottom:1.5px dashed #A2A3A4}
+.cx-unidad details.i2-ref p{margin:12px 0 0;font-size:.88rem;overflow-wrap:anywhere}
+@media (max-width:560px){.cx-unidad .i2-lectura{padding:18px 16px;border-radius:24px}.cx-unidad .i2-hoja{padding:16px}}
+</style><section class="i2-lectura"><span class="i2-k">Lectura del subtema 3.3</span>
+<h3>Límites epistemológicos: lo que un modelo puede saber</h3>
+<ul class="i2-indice" aria-label="En este subtema"><li>Cuatro operaciones distintas</li><li>Plausible no es verdadero</li><li>Tres advertencias</li></ul>
+<p>Los límites epistemológicos se refieren a qué clase de conocimiento se obtiene y con qué respaldo.</p>
+<h4>Cuatro operaciones distintas</h4>
+<p>Describir, predecir, interpretar y explicar son operaciones distintas, y el diseño de la investigación determina cuál es posible. Un modelo de lenguaje no distingue entre ellas: produce texto plausible.</p>
+<h4>Plausible no es verdadero</h4>
+<p>Un modelo puede ofrecer una explicación convincente de un patrón sin que exista evidencia que la respalde, porque la coherencia verbal no acredita conocimiento. En el análisis cualitativo, esto puede llevar a atribuir a los participantes experiencias que el material no sustenta.</p>
+<h4>Tres advertencias</h4>
+<p>La primera: el modelo no observó el fenómeno; solo recibió lo que se le entregó y desconoce el contexto en que se produjeron los datos. La segunda: su seguridad al responder no indica acierto. La tercera: el acuerdo entre varios modelos no valida un resultado, porque pueden coincidir en el mismo error. Declarar los límites hace parte del rigor: informar qué permite concluir el estudio y qué no.</p>
+<aside class="i2-caja"><strong>Tenga en cuenta</strong><p>Antes de incorporar una explicación generada por IA, identifique en qué datos concretos se apoya. Si no es posible señalarlos, trátela como una hipótesis por examinar y no como un resultado.</p></aside>
+</section>
 <div class="cx-avance" role="group" aria-label="Avance en la sección">
-<div class="cx-av-izq"><p class="cx-av-t">Sección 3.3 · Unidad 1 de 3</p><ol class="cx-pasos" style="--cx-p:0%"><li class="cx-paso aqui" aria-current="step"><i aria-hidden="true"></i><span>1</span><span class="cx-oculto"> · Encuentro con el saber: ¿Qué puede saber un modelo sobre el estudio?</span></li><li class="cx-paso"><i aria-hidden="true"></i><span>2</span><span class="cx-oculto"> · Aplicación con el saber: Distinga la inferencia del dato</span></li><li class="cx-paso"><i aria-hidden="true"></i><span>3</span><span class="cx-oculto"> · Evaluación del saber: ¿Qué afirmación requiere juicio investigador?</span></li></ol></div>
+<div class="cx-av-izq"><p class="cx-av-t">Sección 3.3 · Unidad 1 de 3</p><ol class="cx-pasos" style="--cx-p:0%"><li class="cx-paso aqui" aria-current="step"><i aria-hidden="true"></i><span>1</span><span class="cx-oculto"> · Encuentro con el saber: ¿Qué puede saber un modelo sobre el estudio?</span></li><li class="cx-paso"><i aria-hidden="true"></i><span>2</span><span class="cx-oculto"> · Aplicación con el saber: Distinga la inferencia del dato</span></li><li class="cx-paso"><i aria-hidden="true"></i><span>3</span><span class="cx-oculto"> · Evaluación del saber: ¿Qué respalda cada afirmación?</span></li></ol></div>
 <div class="cx-av-der"><span class="cx-av-k">Lo que sigue</span><span class="cx-av-n">Aplicación con el saber: Distinga la inferencia del dato</span><div class="cx-av-l">Revisará una interpretación sugerida por la IA y señalará qué parte exige evidencia adicional.</div></div></div>
 </div>

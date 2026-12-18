@@ -1,7 +1,7 @@
 /* ---------- Ruta, pie del sitio y regreso a la trayectoria (todas las páginas) ---------- */
 .ox-escudo{text-decoration:none}
 .ox-migas{display:flex;gap:10px;align-items:center;max-width:1360px;margin:0 auto;padding:12px 24px;font-size:13px}
-.ox-migas a{color:var(--verde);text-decoration:none;font-weight:600}
+.ox-migas a{color:var(--verde);text-decoration:none;font-weight:700}
 .ox-migas a:hover{text-decoration:underline}
 .ox-migas strong{font-weight:700}
 .ox-pie-sitio{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 28px;padding:22px 24px;background:var(--verde);color:#fff;font-weight:700;font-size:14px}
@@ -42,7 +42,7 @@
 .tr-fin .tr-nombre{color:#7B7F81}
 .tr-mas .tr-circulo{border:3px dashed var(--verde-osc);box-shadow:none;background:none;font-size:26px;color:var(--verde-osc)}
 .tr-agregar{margin:0 -40px;padding:60px 40px 70px;background:linear-gradient(#fff,#F3F7E6 140px)}
-.tr-agregar>h2{margin:0;text-align:center;font-size:24px;font-weight:600}
+.tr-agregar>h2{margin:0;text-align:center;font-size:24px;font-weight:700}
 .tr-pasos{list-style:none;display:flex;flex-wrap:wrap;justify-content:center;gap:16px 48px;margin:24px 0 44px;padding:0}
 .tr-pasos li{display:flex;align-items:center;gap:12px;max-width:300px;padding:10px 22px 10px 12px;border:1.5px solid #CFE09B;border-radius:22px;background:#fff;font-size:13px;font-weight:700}
 .tr-pasos span{flex:0 0 26px;height:26px;border-radius:50%;background:#DDEBB5;display:flex;align-items:center;justify-content:center;font-size:12px}
@@ -50,7 +50,7 @@
 .tr-red-cab{display:flex;justify-content:space-between;align-items:center;gap:16px}
 .tr-red h2{margin:0;font-size:22px}
 .tr-vistas{display:flex;border:1.5px solid var(--borde);border-radius:999px;overflow:hidden}
-.tr-vistas button{border:0;background:#fff;padding:6px 14px;font-size:13px;font-weight:600;cursor:pointer}
+.tr-vistas button{border:0;background:#fff;padding:6px 14px;font-size:13px;font-weight:700;cursor:pointer}
 .tr-vistas button[aria-pressed=true]{background:var(--verde-osc);color:#fff}
 .tr-filtrar{display:flex;align-items:center;gap:8px;margin:22px 0 14px;font-weight:700;font-size:15px}
 .tr-filtrar svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2}
@@ -71,7 +71,7 @@
 .tr-nodo:hover .tr-nombre{text-decoration:underline}
 .tr-nodo.atenuado{opacity:.15}
 .tr-nodo.tr-pronto .tr-circulo{border:3px dashed #D3D5D6;box-shadow:0 2px 8px #0000000f}
-.tr-nodo.tr-pronto .tr-nombre{color:#6B6F71;font-weight:600}
+.tr-nodo.tr-pronto .tr-nombre{color:#6B6F71;font-weight:700}
 .tr-nodo.en-trayecto .tr-circulo::after{content:"";position:absolute;inset:-9px;border-radius:50%;border:2px solid #CFE09B}
 .tr-lienzo.cuadricula{aspect-ratio:auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:34px 18px}
 .tr-lienzo.cuadricula>svg{display:none}
@@ -98,3 +98,6 @@
  .tr-lienzo>svg{display:none}.tr-lienzo .tr-nodo{position:static;transform:none;width:auto}
  .tr-flotantes .tr-tutorial{display:none}
 }
+.tr-hoja :is(a,button):focus-visible{outline:none;box-shadow:0 0 0 4px #FFFCEA,0 0 0 8px #00222D}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important;scroll-behavior:auto!important}}
+html[data-contraste="alto"] body{background:#FFFCEA;color:#00222D}

@@ -1,1 +1,1 @@
-window.VERSION_CRITERIA='mxqgyj4s';
+window.VERSION_CRITERIA='mxte6y6a';

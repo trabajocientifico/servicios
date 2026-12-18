@@ -1,0 +1,155 @@
+<div class="cx-unidad">
+<style>
+@font-face{font-family:'Ancizar Sans';src:url("/static/ancizar-sans.woff") format("woff");font-weight:100 1000;font-style:normal;font-display:swap}
+.cx-unidad{font-family:'Ancizar Sans',system-ui,sans-serif;color:#00222D;font-size:1rem;line-height:1.5}
+.cx-unidad.cx-intro{padding-bottom:28px}
+.cx-unidad *{box-sizing:border-box}
+.cx-banner{position:relative;overflow:hidden;display:flex;align-items:center;min-height:150px;margin:0 0 26px;background:linear-gradient(100deg,#FF796F 0%,#FF5245 100%)}
+.cx-banner .cx-ola{position:absolute;left:-6%;top:-55%;width:62%;height:210%;border-radius:50%;background:#FF796F;opacity:.75}
+.cx-pill{position:relative;z-index:1;margin-left:7%;max-width:64%;padding:20px 46px 20px 40px;border-radius:80px;background:#00222D;color:#FFFCEA;box-shadow:12px 0 0 #FF5245}
+.cx-pill .cx-k{display:block;font-size:.72rem;font-weight:700;letter-spacing:.01em;margin-bottom:6px}
+.cx-pill .cx-t{display:block;font-size:1.32rem;font-weight:700;line-height:1.2}
+.cx-pill .cx-m{display:block;margin-top:6px;font-size:.66rem;color:#FF796F;font-weight:700}
+.cx-deco{position:absolute;right:0;top:0;height:100%;width:44%;pointer-events:none}
+.cx-emblema{position:absolute;right:46px;top:50%;transform:translateY(-50%);width:118px;height:118px;border-radius:50%;background:#FFFCEA;padding:10px;z-index:1}
+.cx-emblema svg{width:100%;height:100%;display:block}
+.cx-cat{position:absolute;right:10px;top:50%;transform:translateY(-50%) rotate(180deg);writing-mode:vertical-rl;z-index:1;padding:8px 4px;border-radius:7px;background:#00222D;color:#FF796F;font-size:.6rem;font-weight:700;letter-spacing:.04em}
+.cx-sep{border:0;border-top:1px solid #E4E0CC;margin:0 0 22px}
+.cx-unidad h3{font-size:1.5rem;font-weight:700;color:#00222D;margin:1.3em 0 .45em;line-height:1.25}
+.cx-unidad h3:first-of-type{margin-top:.2em}
+.cx-unidad h4{font-size:1.125rem;font-weight:700;color:#02475B;margin:0 0 .3em}
+.cx-unidad p{margin:0 0 .9em}
+.cx-unidad ul,.cx-unidad ol{margin:0 0 1em;padding-left:1.4em}
+.cx-unidad li{margin:.35em 0}
+.cx-unidad a{color:#02475B;font-weight:700}
+.cx-unidad a:focus-visible,.cx-unidad summary:focus-visible{outline:none;box-shadow:0 0 0 4px #FFFCEA,0 0 0 8px #00222D;border-radius:6px}
+.cx-nota{display:flex;gap:16px;align-items:flex-start;margin:24px 0;padding:24px;border-radius:32px;background:#FFFCEA;border:1px solid #E4E0CC;box-shadow:0 11px 6px rgba(0,34,45,.05),0 5px 5px rgba(0,34,45,.09),0 2px 3px rgba(0,34,45,.1)}
+.cx-nota .cx-i{flex:0 0 40px;height:40px;border-radius:50%;background:#02475B;color:#FFFCEA;display:flex;align-items:center;justify-content:center}
+.cx-nota .cx-i svg,.cx-abrir svg{width:24px;height:24px;fill:currentColor}
+.cx-nota strong.cx-nt{display:block;margin-bottom:4px;color:#00222D}
+.cx-nota p:last-child{margin-bottom:0}
+.cx-cita{margin:18px 0;padding:6px 0 6px 20px;border-left:5px solid #FF796F;font-size:1.1rem;font-style:italic;color:#02475B}
+.cx-terminos{display:grid;gap:14px;margin:12px 0 18px}
+.cx-termino{padding:16px 24px;border-radius:24px;background:#FFFCEA;border:1px solid #E4E0CC;border-left:6px solid var(--cx-acento,#FF796F)}
+.cx-termino p{margin:.3em 0 0}
+.cx-guia,.cx-orientacion{margin:24px 0;padding:22px 26px;border-radius:32px;border:1px solid #E4E0CC;box-shadow:0 11px 6px rgba(0,34,45,.05),0 5px 5px rgba(0,34,45,.09),0 2px 3px rgba(0,34,45,.1)}
+.cx-guia{border-left:6px solid var(--cx-acento,#FF796F)}
+.cx-orientacion{background:#F8F3DA;border-left:6px solid #02475B}
+.cx-orientacion p{margin:.3em 0 0}
+.cx-unidad .cx-pregunta{margin:14px 0;padding-left:16px;border-left:3px solid #02475B;color:#02475B;font-weight:700}
+.cx-unidad .cx-aclaracion{color:#3D4041}
+.cx-duracion{margin-top:16px;padding-top:12px;border-top:1px solid #E4E0CC}
+.cx-etiqueta{display:inline-block;margin:0 0 10px;padding:3px 12px;border-radius:999px;background:#F8F3DA;color:#02475B;font-size:.75rem;font-weight:700}
+.cx-recurso{margin:24px 0 12px;border-radius:24px;overflow:hidden;border:1px solid #E4E0CC;background:#F8F3DA}
+.cx-marco{display:block;width:100%;height:720px;border:0;background:#F8F3DA}
+.cx-marco.cx-video{height:auto;aspect-ratio:16/9}
+.cx-marco.cx-video.cx-barra{aspect-ratio:3/2}
+.cx-abrir{display:flex;justify-content:flex-end;gap:12px;padding:12px 24px;background:#FFFCEA;border-top:1px solid #E4E0CC;font-size:.9rem}
+.cx-abrir a{display:inline-flex;align-items:center;gap:8px}
+.cx-descarga{display:flex;gap:16px;align-items:center;margin:24px 0;padding:16px 24px;border-radius:24px;border:1px solid #E4E0CC;background:#FFFCEA}
+.cx-descarga .cx-pdf{flex:0 0 44px;height:52px;border-radius:8px;background:#FF5245;color:#00222D;display:flex;align-items:flex-end;justify-content:center;padding-bottom:7px;font-size:.7rem;font-weight:700}
+.cx-descarga span{display:block;font-size:.85rem;color:#3D4041}
+.cx-pendiente{margin:24px 0;padding:24px;border:3px dashed #A2A3A4;border-radius:32px;background:#FFFCEA;text-align:center}
+.cx-pendiente strong{display:block;font-size:1.125rem;color:#00222D;margin-bottom:6px}
+.cx-pendiente ul{text-align:left;max-width:560px;margin:12px auto 0}
+.cx-unidad details{margin:16px 0;padding:12px 24px;border-radius:24px;background:#F8F3DA}
+.cx-unidad summary{cursor:pointer;font-weight:700;color:#02475B}
+.cx-unidad details.cx-subtema{background:#FFFCEA;border:1px solid #E4E0CC;border-left:6px solid var(--cx-acento,#FF796F);padding:14px 24px}
+.cx-subtema summary{font-size:1.05rem;line-height:1.35}
+.cx-subtema summary small{display:block;margin-top:2px;font-size:.8rem;font-weight:700;color:#3D4041}
+.cx-subtema[open] summary{margin-bottom:12px}
+.cx-subtema .cx-termino{background:#fff}
+.cx-avance{display:flex;align-items:stretch;margin:40px 0 0;background:#00222D;color:#FFFCEA;border-top:5px solid #FF796F}
+.cx-av-izq{flex:1;min-width:0;padding:28px 34px 24px}
+.cx-unidad .cx-av-t{margin:0 0 22px;font-weight:700;font-size:1.05rem;color:#FFFCEA}
+.cx-unidad ol.cx-pasos{position:relative;display:flex;justify-content:space-between;list-style:none;margin:0;padding:0;--cx-p:0%}
+.cx-pasos::before{content:"";position:absolute;left:12px;right:12px;top:11px;height:3px;background:linear-gradient(90deg,#FF796F 0,#FF796F var(--cx-p),#A9A9B7 var(--cx-p),#A9A9B7 100%)}
+.cx-pasos.cx-uno::before{display:none}
+.cx-unidad .cx-paso{position:relative;display:flex;flex-direction:column;align-items:center;gap:8px;margin:0;font-size:.72rem;font-weight:700;color:#A9A9B7}
+.cx-paso i{display:block;width:16px;height:16px;margin-top:4px;border-radius:50%;border:2px solid #A9A9B7;background:#00222D}
+.cx-paso.ya i{background:#FF796F;border-color:#FF796F}
+.cx-paso.aqui{color:#FFFCEA}
+.cx-paso.aqui i{width:24px;height:24px;margin-top:0;background:#FF5245;border:3px solid #FFFCEA}
+.cx-oculto{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.cx-av-der{flex:0 0 38%;display:flex;flex-direction:column;justify-content:center;gap:6px;margin:22px 0;padding:6px 28px;border-left:1px solid rgba(255,252,234,.22)}
+.cx-av-k{font-size:.72rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:#FF796F}
+.cx-av-n{font-size:1.05rem;font-weight:700;line-height:1.3;color:#FFFCEA}
+.cx-av-l{font-size:.82rem;line-height:1.45;color:rgba(255,252,234,.82);margin-top:4px}
+@media (max-width:640px){.cx-pill{max-width:78%;margin-left:5%;padding:16px 26px}.cx-emblema{display:none}.cx-marco{height:560px}
+.cx-avance{flex-direction:column}.cx-av-der{margin:0 24px 20px;padding:14px 0 0;border-left:0;border-top:1px solid rgba(255,252,234,.22)}}
+</style>
+<style>
+.cx-banner.cx-curva{container-type:inline-size;display:block;min-height:150px;padding:0 0 16px}
+.cx-curva .cx-pill{display:flex;flex-flow:column;justify-content:center;position:relative;isolation:isolate;margin:0;min-height:134px;width:56%;max-width:none;padding:36px 6% 20px 14%;color:#fffcea;background:transparent;border-radius:0;box-shadow:none;overflow-wrap:anywhere;box-sizing:border-box}
+.cx-curva .cx-silueta{position:absolute;inset:0;z-index:-1;width:100%;height:100%;pointer-events:none}
+.cx-curva .cx-ornamento{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.cx-curva .cx-cat{top:12px;right:12px;transform:rotate(180deg)}
+.cx-curva .cx-emblema{right:9%;width:82px;height:82px}
+@container (max-width:630px){.cx-curva .cx-pill{width:72%;padding-left:17.5%;padding-right:8%}.cx-curva .cx-emblema{display:none}}
+@container (max-width:440px){.cx-curva .cx-pill{width:89%;padding-left:20%;padding-right:10%}.cx-curva .cx-cat{right:5px}}
+</style><div class="cx-banner cx-curva"><svg class="cx-ornamento" viewBox="0 0 760 150" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+<g fill="#02475B"><circle cx="565" cy="21" r="38"/><circle cx="638" cy="161" r="110"/></g>
+<g fill="none" stroke="#FF5245" stroke-width="1"><circle cx="629" cy="18" r="15"/><circle cx="548" cy="75" r="10"/><circle cx="486" cy="137" r="31" opacity=".66"/>
+<path d="M505 119q28 17 52-6l40-40c28-28 72 12 50 35l-47 47M523 145q22-7 37 15" stroke="#FF796F"/></g></svg><span class="cx-emblema"><svg viewBox="0 0 220 216" aria-hidden="true" focusable="false"><g stroke-linecap="round" stroke-linejoin="round"><circle cx="110" cy="108" r="86" fill="#2BA6CB" /><circle cx="110" cy="108" r="98" fill="none" stroke="#02475B" stroke-width="1.5"/><path d="M110 8v9" stroke="#02475B" stroke-width="2" transform="rotate(0 110 108)"/><path d="M110 8v4" stroke="#02475B" stroke-width="2" transform="rotate(22.5 110 108)"/><path d="M110 8v4" stroke="#02475B" stroke-width="2" transform="rotate(45 110 108)"/><path d="M110 8v4" stroke="#02475B" stroke-width="2" transform="rotate(67.5 110 108)"/><path d="M110 8v9" stroke="#02475B" stroke-width="2" transform="rotate(90 110 108)"/><path d="M110 8v4" stroke="#02475B" stroke-width="2" transform="rotate(112.5 110 108)"/><path d="M110 8v4" stroke="#02475B" stroke-width="2" transform="rotate(135 110 108)"/><path d="M110 8v4" stroke="#02475B" stroke-width="2" transform="rotate(157.5 110 108)"/><path d="M110 8v9" stroke="#02475B" stroke-width="2" transform="rotate(180 110 108)"/><path d="M110 8v4" stroke="#02475B" stroke-width="2" transform="rotate(202.5 110 108)"/><path d="M110 8v4" stroke="#02475B" stroke-width="2" transform="rotate(225 110 108)"/><path d="M110 8v4" stroke="#02475B" stroke-width="2" transform="rotate(247.5 110 108)"/><path d="M110 8v9" stroke="#02475B" stroke-width="2" transform="rotate(270 110 108)"/><path d="M110 8v4" stroke="#02475B" stroke-width="2" transform="rotate(292.5 110 108)"/><path d="M110 8v4" stroke="#02475B" stroke-width="2" transform="rotate(315 110 108)"/><path d="M110 8v4" stroke="#02475B" stroke-width="2" transform="rotate(337.5 110 108)"/><path d="M48 137q39 24 72-13t45-58" fill="none" stroke="#02475B" stroke-width="2.5" /><path d="M48 137q39 24 72-13t45-58" fill="none" stroke="#FFFCEA" stroke-width="3" class="research-motion"/><g transform="translate(39 92) scale(0.75)" ><path d="M18 0a18 18 0 0 1 18 18c0 15-18 33-18 33S0 33 0 18A18 18 0 0 1 18 0Z" fill="#FFFCEA" stroke="#02475B" stroke-width="2" /><circle cx="18" cy="18" r="7" fill="#FFFCEA" /></g><g transform="translate(82 44) scale(1.02)" ><circle cx="50" cy="50" r="48" fill="#FFFCEA" stroke="#02475B" stroke-width="3"/><circle cx="50" cy="50" r="38" fill="#F8F3DA" /><path d="M50 7v10M50 83v10M7 50h10M83 50h10" fill="none" stroke="#02475B" stroke-width="2" /><path d="M66 25 54 55 35 75 45 45Z" fill="#FF796F" stroke="#02475B" stroke-width="2" /><path d="M66 25 54 55 45 45Z" fill="#02475B" stroke="none" stroke-width="3" /><circle cx="50" cy="50" r="4" fill="#FFFCEA" /><circle cx="50" cy="50" r="2" fill="#02475B" /></g><circle cx="163" cy="72" r="4" fill="#FF796F" /><circle cx="185" cy="178" r="7" fill="#FFFCEA" stroke="#02475B" stroke-width="2"/></g></svg></span>
+<div class="cx-pill"><svg class="cx-silueta" viewBox="0 0 411 134" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M22 0H85C103 13 115 16 142 16H345C378 16 399 42 399 74S376 132 345 132H132C99 132 72 108 72 75C72 43 53 14 22 0Z" transform="translate(11 0)" fill="#FF5245"/><path d="M22 0H85C103 13 115 16 142 16H345C378 16 399 42 399 74S376 132 345 132H132C99 132 72 108 72 75C72 43 53 14 22 0Z" fill="#00222D"/></svg><span class="cx-k">Nodo I2 · Sección 1</span><span class="cx-t">Antes de que usen IA</span>
+<span class="cx-m">Para su clase · Lección: Llévelo a su aula</span></div>
+<span class="cx-cat" aria-hidden="true">Investigación</span></div><hr class="cx-sep">
+<style>
+.cx-unidad .i2-lectura{margin:28px 0 8px;padding:24px 28px;border-radius:32px;background:#fff;border:1px solid #E4E0CC;box-shadow:0 11px 6px rgba(0,34,45,.04),0 2px 3px rgba(0,34,45,.08)}
+.cx-unidad .i2-k{display:inline-block;padding:6px 14px;border-radius:999px;background:#FF796F;color:#00222D;font-weight:700;font-size:.8rem}
+.cx-unidad .i2-lectura h3{margin:.6em 0 .6em}
+.cx-unidad .i2-lectura h4{margin:1.6em 0 .35em}
+.cx-unidad .i2-lectura p,.cx-unidad .i2-texto p{line-height:1.6}
+.cx-unidad ul.i2-indice{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin:0}
+.cx-unidad ul.i2-indice li{margin:0;padding:6px 13px;border-radius:999px;background:#F8F3DA;font-size:.85rem;font-weight:700}
+.cx-unidad .i2-caja{margin:20px 0;padding:16px 20px;border-radius:22px;background:#FFFCEA;border:1px solid #E4E0CC;border-left:6px solid #FF796F}
+.cx-unidad .i2-caja[data-t="cuidado"]{background:#FFE6A3;border-color:#443200;border-left-color:#443200;color:#443200}
+.cx-unidad .i2-caja[data-t="cuidado"]>strong{color:#443200}
+.cx-unidad .i2-caja[data-t="accion"]{background:#F3F4FF;border-color:#E4E0CC;border-left-color:#02475B}
+.cx-unidad .i2-caja[data-t="mas"]{border-left-color:#02475B}
+.cx-unidad .i2-caja>strong{display:block;margin-bottom:6px;color:#00222D}
+.cx-unidad .i2-caja>:last-child{margin-bottom:0}
+.cx-unidad .i2-prompt{margin:12px 0 0;padding:14px 16px;border-radius:16px;background:#fff;border:2px dashed #02475B}
+.cx-unidad .i2-prompt b{display:block;font-size:.78rem;color:#02475B;margin-bottom:4px}
+.cx-unidad .i2-fig{margin:24px 0}
+.cx-unidad .i2-fig img{display:block;width:100%;height:auto;border-radius:24px;border:1px solid #E4E0CC;background:#fff}
+.cx-unidad .i2-fig figcaption{margin-top:8px;font-size:.85rem;color:#3D4041}
+.cx-unidad ul.i2-ruta{list-style:none;padding:0;margin:12px 0 20px;display:grid;gap:12px}
+.cx-unidad ul.i2-ruta li{margin:0}
+.cx-unidad ul.i2-ruta a{display:block;padding:14px 20px;border-radius:24px;background:#FFFCEA;border:1px solid #E4E0CC;border-left:6px solid #FF796F;color:#00222D;text-decoration:none}
+.cx-unidad ul.i2-ruta a:hover{background:#fff}
+.cx-unidad ul.i2-ruta a:focus-visible,.cx-unidad a.i2-boton:focus-visible{outline:none;box-shadow:0 0 0 4px #FFFCEA,0 0 0 8px #00222D}
+.cx-unidad ul.i2-ruta b{display:block}
+.cx-unidad ul.i2-ruta small{display:block;margin-top:2px;font-size:.84rem;font-weight:400;color:#3D4041}
+.cx-unidad a.i2-boton{display:inline-flex;align-items:center;min-height:44px;margin:6px 0 16px;padding:8px 20px;border-radius:999px;background:#02475B;color:#FFFCEA;text-decoration:none;font-weight:700}
+.cx-unidad .i2-cita{margin:0 0 20px;padding:20px 24px;border-radius:32px;background:#F8F3DA;font-size:1.06rem;line-height:1.6}
+.cx-unidad .i2-cita b{display:block;margin-bottom:6px;font-size:.8rem;color:#02475B}
+.cx-unidad .i2-cita p:last-child{margin-bottom:0}
+.cx-unidad .i2-hoja{margin:14px 0 20px;padding:20px 24px;border-radius:28px;background:#fff;border:2px solid #00222D}
+.cx-unidad .i2-hoja h4{margin:0 0 .5em;color:#00222D}
+.cx-unidad .i2-hoja h4:not(:first-child){margin-top:1.3em}
+.cx-unidad .i2-hoja ul,.cx-unidad .i2-hoja ol{margin:0;padding-left:1.3em}
+.cx-unidad ul.i2-casillas{list-style:none;padding-left:0}
+.cx-unidad ul.i2-casillas li{position:relative;padding-left:30px;margin:.6em 0}
+.cx-unidad ul.i2-casillas li::before{content:"";position:absolute;left:0;top:.15em;width:18px;height:18px;border-radius:6px;border:2px solid #02475B;background:#FFFCEA}
+.cx-unidad .i2-renglon{display:block;height:1.9em;border-bottom:1.5px dashed #A2A3A4}
+.cx-unidad details.i2-ref p{margin:12px 0 0;font-size:.88rem;overflow-wrap:anywhere}
+@media (max-width:560px){.cx-unidad .i2-lectura{padding:18px 16px;border-radius:24px}.cx-unidad .i2-hoja{padding:16px}}
+</style><div class="i2-cita"><b>Para acompañar al estudiantado</b><p>Antes de que el estudiantado use IA en un trabajo de grado o de semillero, conviene pedirle la matriz pregunta–diseño–datos–análisis y el protocolo. Si no puede explicar por qué eligió un método, todavía no es suyo, aunque la herramienta lo haya redactado bien. Esa conversación toma pocos minutos y evita semanas de análisis mal orientado.</p></div>
+<h3>Una hoja para entregarles</h3><p>Pídales que la llenen antes de abrir cualquier asistente y convérsenla en la siguiente tutoría.</p>
+<div class="i2-hoja"><h4>1. Mi matriz de coherencia</h4><ul>
+<li>Mi pregunta (¿quiero describir, comparar, relacionar o comprender?)<span class="i2-renglon"></span></li>
+<li>Mi diseño y mi unidad de análisis<span class="i2-renglon"></span></li>
+<li>Los datos o materiales que de verdad tengo, y lo que dejan por fuera<span class="i2-renglon"></span></li>
+<li>El análisis que conecta esos datos con mi pregunta<span class="i2-renglon"></span></li></ul>
+<h4>2. Mi protocolo breve</h4><ul>
+<li>Propósito: qué parte del método quiero apoyar con IA<span class="i2-renglon"></span></li>
+<li>Datos: qué material usaré y bajo qué condiciones<span class="i2-renglon"></span></li>
+<li>Operación: qué le pediré exactamente a la IA<span class="i2-renglon"></span></li>
+<li>Comprobación: cómo verificaré el resultado sin depender de la misma herramienta<span class="i2-renglon"></span></li>
+<li>Alternativa: qué haré si la IA no aporta o no hay condiciones para usarla<span class="i2-renglon"></span></li></ul></div>
+<h3>Para la conversación</h3><ul><li>¿Por qué eligió ese método?</li><li>¿Qué eslabón tendría que cambiar si sus datos fueran otros?</li><li>¿Qué parte va a decidir usted, diga lo que diga la herramienta?</li></ul>
+<div class="cx-avance" role="group" aria-label="Avance en la sección">
+<div class="cx-av-izq"><p class="cx-av-t">Sección 1 · Unidad 1 de 1</p><ol class="cx-pasos cx-uno" style="--cx-p:0%"><li class="cx-paso aqui" aria-current="step"><i aria-hidden="true"></i><span>1</span><span class="cx-oculto"> · Llévelo a su aula: Antes de que usen IA</span></li></ol></div>
+<div class="cx-av-der"><span class="cx-av-k">Lo que sigue</span><span class="cx-av-n">Antes de comenzar</span><div class="cx-av-l">Revisará la presentación de la Sección 2 y los conceptos clave sobre preparación, limpieza y validación de datos con IA.</div></div></div>
+</div>
